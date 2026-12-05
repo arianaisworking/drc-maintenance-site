@@ -1,4 +1,5 @@
 import { sendLeadAlert } from '../lib/lead-alert.js';
+import { sendLeadToDashboard } from '../lib/dashboard.js';
 
 export async function onRequestPost({ request, env }) {
   try {
@@ -54,6 +55,21 @@ export async function onRequestPost({ request, env }) {
     await sendLeadAlert(env, { source: 'website quote form', name: `${firstName} ${lastName}`, phone, email,
       service, where: [company, propertyType].filter(Boolean).join(', '), note: message });
 
+    // Home Services pages (handyman, repairs, landscaping, cleaning page request form)
+    // send propertyType "Private home (...)": add those to the DRC Dash Home Services Leads tab.
+    // The main page's property manager form stays email only.
+    let dashboard;
+    if (/^private home/i.test(propertyType)) {
+      const page = (propertyType.match(/\(([^)]+)\)/) || [])[1] || 'website';
+      const zip = (message.match(/ZIP:\s*(\d{5})/i) || [])[1] || '';
+      const city = (message.match(/Location:\s*(.+)/i) || [])[1] || '';
+      const words = message.replace(/\n+(ZIP|Location|Page):[\s\S]*$/i, '').replace(/\n+Please call the client\.?\s*$/i, '').trim();
+      dashboard = await sendLeadToDashboard(env, {
+        name: `${firstName} ${lastName}`.trim(), phone, email, city: city.trim(), zip,
+        serviceLabel: service || 'Home services', source: 'Website form (' + page + ')', notes: words,
+      }, null, ['Came in through the website quote form. Please call the client.']);
+    }
+
     if (!resendResponse.ok) {
       // Return 200 so Cloudflare doesn't swallow the body, but include error details
       return new Response(JSON.stringify({
@@ -66,7 +82,7 @@ export async function onRequestPost({ request, env }) {
       });
     }
 
-    return new Response(JSON.stringify({ success: true, resend_id: resendData.id }), {
+    return new Response(JSON.stringify({ success: true, resend_id: resendData.id, dashboard: dashboard && dashboard.wo ? dashboard.wo : undefined }), {
       status: 200,
       headers: { 'Content-Type': 'application/json' }
     });

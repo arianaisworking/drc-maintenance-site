@@ -191,7 +191,7 @@ and the matching dropdown options in the Insurance & Compliance part of the form
 
 ## Notes
 
-- The phone number `+1 (214) 940-6359` is already set in the contact section
+- The phone number `+1 (940) 240-8882` is already set in the contact section
   of `index.html`. To change it later, search for that text in the file.
 - The logo and stamp images are embedded directly in the HTML as base64,
   so there's nothing extra to upload for those — they're part of the page.

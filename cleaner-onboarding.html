@@ -105,7 +105,7 @@ body.r-clean li.for-clean,body.r-organize li.for-organize,body.r-lights li.for-l
 
 <main>
   <h1>Work with DRC Home Services</h1>
-  <p class="lede">We are hiring house cleaners, home organizers, holiday lighting installers and other home service pros. Our clients trust us with their homes, so we hold every professional to a high standard. Tell us what you do, read the guide for your work and sign our agreement. Everyone needs a background check before their first job.</p>
+  <p class="lede">We are hiring house cleaners, home organizers, holiday lighting installers and other home service pros. Our clients trust us with their homes, so we hold every professional to a high standard. Tell us what you do, read the guide for your work and sign our agreement. Everyone needs an active background check (dated within the last 12 months) on file with DRC before their first job.</p>
   <ol class="path">
     <li><a href="#apply">Tell us about you</a></li>
     <li><a href="#apply">Read your guide</a></li>
@@ -201,7 +201,7 @@ body.r-clean li.for-clean,body.r-organize li.for-organize,body.r-lights li.for-l
       <li class="for-carpet"><b>Carpet:</b> move furniture only with the client’s OK, protect walls and door frames from hoses, and never leave carpets soaking wet.</li>
       <li class="for-wash"><b>Washing:</b> test a hidden spot first, cover plants, outlets and lights, and never point a high pressure tip at windows, siding seams, wood or people.</li>
       <li class="for-handy"><b>Handyman:</b> never enter a home unless an adult is there, confirm the scope before you start, and get DRC’s OK before any extra work.</li>
-      <li><b>Background checks.</b> You need one before your first job, and we prefer every person on your crew to have one too.</li>
+      <li><b>Background checks.</b> You and every person on your crew who goes on site need an active background check, dated within the last 12 months, before the first job. You order and pay for it yourself and send DRC the full report. Good options: <a href="https://shieldhub.com" target="_blank" rel="noopener">ShieldHub</a> (a shared check you can reuse with other companies) or <a href="https://personal.checkr.com/products/check-yourself" target="_blank" rel="noopener">Checkr</a>. A report from another accredited provider within the last 12 months also works.</li>
     </ul>
   </section>
 
@@ -420,7 +420,7 @@ body.r-clean li.for-clean,body.r-organize li.for-organize,body.r-lights li.for-l
       <li><b>Missed or incomplete work.</b> If a client reports something missed or not done to our standard, you go back and complete it at no extra pay, at a time DRC schedules.</li>
       <li><b>Damage.</b> If anything is damaged, stop, take photos and report it to DRC before you leave. You are responsible for damage caused by carelessness or by not following this guide, including the cost of repair or replacement. DRC may hold payment for that job until it is resolved.</li>
       <li><b>Correct products and safe work.</b> Cleaners bring the right products for each surface. Everyone follows the safety rules for their work.</li>
-      <li><b>Background check.</b> You agree to a background check before your first job.</li>
+      <li><b>Background check.</b> You agree to provide DRC an active background check (within the last 12 months) for you and everyone on your crew before your first job, and to renew it every 12 months.</li>
     </ul>
   </section>
 
@@ -439,9 +439,12 @@ body.r-clean li.for-clean,body.r-organize li.for-organize,body.r-lights li.for-l
       <li>I will report any damage with photos before I leave. I am responsible for damage caused by my carelessness or by not following this guide, including the cost of repair or replacement, and DRC may hold payment for that job until it is resolved.</li>
       <li>I understand my pay is set by DRC, shown before I accept a job, and paid after my photos, the full checklist and the client’s confirmation are in.</li>
       <li>I will keep client information private and will not accept work from DRC clients directly.</li>
-      <li>I agree to a background check before my first job.</li>
+      <li>Before my first job I will provide DRC the full report of an active background check, dated within the last 12 months, for me and everyone on my crew who goes on site, ordered and paid for by me through ShieldHub, Checkr or another accredited provider. I will renew it every 12 months, and I understand DRC will not send me to any job without one.</li>
     </ul></div>
-    <label class="ck" style="margin-top:16px"><input type="checkbox" id="agreed">I have read and agree to the DRC Home Services professional agreement.</label>
+    <div class="f" style="margin-top:16px"><label for="bgSource">Where will your background check come from?</label><select id="bgSource"><option value="">Choose one</option><option>I already have one from the last 12 months</option><option>ShieldHub</option><option>Checkr</option><option>Another accredited provider</option></select>
+      <p class="note" style="margin-top:6px">ShieldHub: <a href="https://shieldhub.com" target="_blank" rel="noopener">shieldhub.com</a> &middot; Checkr: <a href="https://personal.checkr.com/products/check-yourself" target="_blank" rel="noopener">personal.checkr.com</a>. You order and pay for it, then email the full report to DRC.</p></div>
+    <label class="ck" style="margin-top:12px"><input type="checkbox" id="bgAgreed">I agree to provide DRC an active background check for me and my crew before my first job, and to keep it current every 12 months.</label>
+    <label class="ck" style="margin-top:12px"><input type="checkbox" id="agreed">I have read and agree to the DRC Home Services professional agreement.</label>
     <div class="f" style="margin-top:14px"><label for="sigName">Type your full name as your signature</label><input id="sigName" autocomplete="name"></div>
     <button type="button" class="btn" id="send">Submit my application</button>
     <div class="err" id="err" role="alert"></div>
@@ -500,6 +503,8 @@ function check() {
   return checkSign();
 }
 function checkSign() {
+  if (!$('#bgSource').value) return bad('bgSource', 'Please tell us where your background check will come from.');
+  if (!$('#bgAgreed').checked) { $('#err').textContent = 'Please check the box to agree to provide a background check.'; return false; }
   if (!$('#agreed').checked) { $('#err').textContent = 'Please check the box to agree.'; return false; }
   if ($('#sigName').value.trim().length < 3) return bad('sigName', 'Please type your full name as your signature.');
   return true;
@@ -512,7 +517,7 @@ $('#send').addEventListener('click', async () => {
     years: $('#years').value, services: [...document.querySelectorAll('#svc input:checked')].map(i => i.value), car: $('#car').value, supplies: $('#supplies').value,
     days: $('#days').value.trim(), heard: $('#heard').value.trim(), notes: $('#notes').value.trim(),
     roles: roles(), company: $('#company').value.trim(), insurance: $('#ins').value, team: $('#team').value,
-    ladders: $('#ladders').value, roof: $('#roof').value, seasons: $('#seasons').value, lightSupply: $('#supply').value, carpetEq: $('#carpetEq').value, washEq: $('#washEq').value, crewBg: $('#crewBg').value, source: new URLSearchParams(location.search).get('src') || '' };
+    ladders: $('#ladders').value, roof: $('#roof').value, seasons: $('#seasons').value, lightSupply: $('#supply').value, carpetEq: $('#carpetEq').value, washEq: $('#washEq').value, crewBg: $('#crewBg').value, bgSource: $('#bgSource').value, bgAgreed: $('#bgAgreed').checked, source: new URLSearchParams(location.search).get('src') || '' };
   try {
     const r = await fetch('/api/cleaner-onboarding', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ app, answers, signature: { name: $('#sigName').value.trim(), agreed: true }, company_site: $('#company_site').value }) });

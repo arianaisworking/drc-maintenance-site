@@ -1,4 +1,4 @@
-// Receives the /cleaning quote form (multipart, with optional photos),
+// Receives the /home-services quote form (multipart, with optional photos),
 // works out the estimate again on the server from cleaning-pricing.js,
 // emails the office with the photos attached, and sends the client a
 // "we got it" email. Uses the same Resend env vars as contact.js.
@@ -153,7 +153,7 @@ export async function onRequestPost({ request, env }) {
     try {
       await fetch(env.CLEANING_LEAD_WEBHOOK, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ source: 'drcmaintenance.com/cleaning', lead, addons, estimate: est, photos: attachments.length }),
+        body: JSON.stringify({ source: 'drcmaintenance.com/home-services', lead, addons, estimate: est, photos: attachments.length }),
       });
     } catch {}
   }

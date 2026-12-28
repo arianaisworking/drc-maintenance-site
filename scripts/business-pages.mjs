@@ -154,7 +154,7 @@ const nav = `<nav aria-label="Main"><div class="wrap">
 </div></nav>`;
 const footer = `<footer><div class="wrap">
   <div><b>DRC Maintenance</b>Dedicated Resource Center LLC<br>Family-owned property maintenance.<br><a href="tel:${TEL}">${PHONE}</a><br><a href="mailto:${EMAIL}">${EMAIL}</a></div>
-  <div><b>Services</b><ul>${SERVICES.map(s => `<li><a href="/${s.slug}">${s.nav}</a></li>`).join('')}<li><a href="/cleaning">Home cleaning</a></li></ul></div>
+  <div><b>Services</b><ul>${SERVICES.map(s => `<li><a href="/${s.slug}">${s.nav}</a></li>`).join('')}<li><a href="/home-services">Home Services</a></li></ul></div>
   <div><b>Service areas</b><ul>${AREAS.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a></li>`).join('')}</ul></div>
   <div><b>Company</b><ul><li><a href="/about">About us</a></li><li><a href="/privacy">Privacy policy</a></li><li><a href="/terms">Terms of service</a></li></ul></div>
 </div></footer>`;
@@ -246,7 +246,7 @@ for (const a of AREAS) {
     body: hero('Where DRC Maintenance works', 'We are based in the Dallas-Fort Worth area and work in Texas, Kansas City, Colorado and Tennessee. Pick your area, or send the address and we will confirm.', 'kitchen') +
       `<section><div class="wrap"><h2>Areas and cities</h2><ul class="list">${AREAS.map(a => `<li><a href="/areas/${a.slug}"><b>${a.name}</b></a>: ${a.cities.join(', ')}</li>`).join('')}</ul></div></section>` + form('Service areas', 'Property maintenance') }));
 }
-urls.push('/about', '/cleaning', ...['airbnb-turnover-cleaning', 'carpet-cleaning', 'closet-organizing', 'complete-home-care', 'essential-home-cleaning', 'handyman', 'home-repairs', 'landscaping', 'laundry-and-linens', 'move-in-move-out-cleaning', 'pantry-organizing', 'refrigerator-organizing', 'signature-deep-cleaning'].map(s => '/services/' + s), '/privacy', '/terms');
+urls.push('/about', '/home-services', ...['airbnb-turnover-cleaning', 'carpet-cleaning', 'closet-organizing', 'complete-home-care', 'essential-home-cleaning', 'handyman', 'home-repairs', 'landscaping', 'laundry-and-linens', 'move-in-move-out-cleaning', 'pantry-organizing', 'refrigerator-organizing', 'signature-deep-cleaning'].map(s => '/services/' + s), '/privacy', '/terms');
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 out('llms.txt', `# DRC Maintenance
 
@@ -261,7 +261,7 @@ out('llms.txt', `# DRC Maintenance
 ## Services
 
 ${SERVICES.map(s => `- [${s.nav}](${SITE}/${s.slug}): ${s.desc}`).join('\n')}
-- [Home cleaning](${SITE}/cleaning): DRC Home Services, cleaning for homeowners and rentals.
+- [DRC Home Services](${SITE}/home-services): cleaning, organizing, handyman work and yard care for homeowners.
 
 ## Service areas
 

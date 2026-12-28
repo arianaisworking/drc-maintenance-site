@@ -40,7 +40,7 @@ footer{margin-top:14px;font-size:10.5px;color:#6B6A66;display:flex;justify-conte
 <ul><li>Complete Home Care: cleaning plus laundry, linens, organizing and repairs (itemized proposal)</li><li>Carpet cleaning, carpeted stairs and area rugs</li><li>Hoarder, debris or biohazard cleanouts</li><li>Offices, dental, restaurants and other businesses</li><li>Organization specialist: closets, pantries and garages</li><li>Repairs, handyman and landscaping through DRC Maintenance</li></ul>
 <h2>Booking</h2>
 <ul><li>We confirm your price on a call, then email a secure Square payment link with your price and terms.</li><li>Your date is locked in once payment is confirmed.</li><li>All payments are non refundable.</li></ul>
-<footer><span>DRC Home Services · Dedicated Resource Center LLC</span><span>drcmaintenance.com/cleaning</span></footer>
+<footer><span>DRC Home Services · Dedicated Resource Center LLC</span><span>drcmaintenance.com/home-services</span></footer>
 </div></body></html>`;
 fs.writeFileSync(new URL('../docs/drc-cleaning-price-sheet.html', import.meta.url), html);
 const { chromium } = await import('playwright').then(m => m.default ? m.default : m).catch(async () => ({ chromium: (await import('module')).createRequire(import.meta.url)('playwright').chromium }));

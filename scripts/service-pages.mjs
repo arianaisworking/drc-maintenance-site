@@ -14,7 +14,7 @@ const S = [
     good: ['Busy families who want weekends back', 'Homes that are kept up and need regular care', 'Anyone ready for a recurring membership'],
     price: 'Most 3 bed, 2 bath homes run $190 to $245. See your exact price online in about a minute.',
     faq: [['Will my cleaner know my preferences?', 'Yes. Your products, problem spots and rooms to skip are saved to your checklist for every visit.'], ['Do I need to provide supplies?', 'No. We can bring ours, or use yours, including organic and plastic free options.']],
-    cta: { label: 'See my price', href: '/cleaning?service=standard#quote' }, lead: 'clean', svc: 'Essential Home Cleaning' },
+    cta: { label: 'See my price', href: '/home-services?service=standard#quote' }, lead: 'clean', svc: 'Essential Home Cleaning' },
   { g: 'Cleaning', slug: 'signature-deep-cleaning', name: 'Signature Deep Cleaning', img: 'deep',
     h1: 'Top to bottom, inside and behind',
     intro: 'The detailed clean for first visits, seasonal refreshes and homes that need extra care. Baseboards, doors, fixtures, built up grime and the spots that usually get skipped.',
@@ -22,7 +22,7 @@ const S = [
     good: ['A first clean before starting a membership', 'Spring and holiday refreshes', 'Homes that have not had a professional clean in a while'],
     price: 'Most 3 bed, 2 bath homes run $335 to $425. You get a starting range online and your final quote after we review your home.',
     faq: [['How long does a deep clean take?', 'Usually 5 to 8 cleaner hours for a typical home, depending on size and condition.'], ['Can I switch to regular cleans after?', 'Yes. Most clients start with a deep clean, then keep it up with Essential Home Cleaning.']],
-    cta: { label: 'See my price', href: '/cleaning?service=deep#quote' }, lead: 'clean', svc: 'Signature Deep Cleaning' },
+    cta: { label: 'See my price', href: '/home-services?service=deep#quote' }, lead: 'clean', svc: 'Signature Deep Cleaning' },
   { g: 'Cleaning', slug: 'complete-home-care', name: 'Complete Home Care', img: 'homecare',
     h1: 'Your whole home, handled by one team',
     intro: 'Cleaning plus laundry, linens, kitchen detailing, organizing and repairs. Pick what you want and a DRC home care specialist builds a personalized, itemized plan before anything is scheduled.',
@@ -30,7 +30,7 @@ const S = [
     good: ['Households that want one company for everything', 'Busy professionals and business owners', 'Older homeowners who want dependable help'],
     price: 'Every plan is custom. You get an itemized proposal before scheduling, with no surprises.',
     faq: [['Why is there no price online?', 'Every home and every plan is different, so a specialist reviews your selections and sends an itemized quote.'], ['Can I add repairs?', 'Yes. We are DRC Maintenance first, so repairs, handyman work and yard care are part of the same plan.']],
-    cta: { label: 'Build my plan', href: '/cleaning?service=homecare#quote' }, lead: 'clean', svc: 'Complete Home Care' },
+    cta: { label: 'Build my plan', href: '/home-services?service=homecare#quote' }, lead: 'clean', svc: 'Complete Home Care' },
   { g: 'Cleaning', slug: 'move-in-move-out-cleaning', name: 'Move in or move out cleaning', img: 'move',
     h1: 'Start fresh, or hand over the keys with confidence',
     intro: 'Empty home cleans that get every cabinet, appliance and corner ready for move in day or the final walk through.',
@@ -38,7 +38,7 @@ const S = [
     good: ['Renters who want their deposit back', 'Buyers moving into a new home', 'Landlords and property managers between tenants'],
     price: 'Priced by home size and condition. See your price online in about a minute.',
     faq: [['Does the home need to be empty?', 'Empty is best, so we can reach every surface. Tell us if anything will still be there.'], ['Can you do the same day as the move?', 'Often yes. Share your date and we will confirm.']],
-    cta: { label: 'See my price', href: '/cleaning?service=move#quote' }, lead: 'clean', svc: 'Move in or move out' },
+    cta: { label: 'See my price', href: '/home-services?service=move#quote' }, lead: 'clean', svc: 'Move in or move out' },
   { g: 'Cleaning', slug: 'airbnb-turnover-cleaning', name: 'Airbnb turnover cleaning', img: 'airbnb',
     h1: 'Guest ready between every stay',
     intro: 'Fast, reliable turnovers with fresh linens, restocked basics and photos, so you know the place is ready before your next guest arrives.',
@@ -46,7 +46,7 @@ const S = [
     good: ['Airbnb and vacation rental hosts', 'Property managers with short term rentals', 'Bed and breakfasts'],
     price: 'Priced per turnover by size. See your price online.',
     faq: [['Can you work around check in times?', 'Yes. Share your calendar and we schedule around checkouts and check ins.'], ['Do you report damage?', 'Yes. Your cleaner notes anything broken or missing with photos.']],
-    cta: { label: 'See my price', href: '/cleaning?service=rental#quote' }, lead: 'clean', svc: 'Airbnb turnover' },
+    cta: { label: 'See my price', href: '/home-services?service=rental#quote' }, lead: 'clean', svc: 'Airbnb turnover' },
   { g: 'Cleaning', slug: 'carpet-cleaning', name: 'Carpet cleaning', img: 'carpet',
     h1: 'Fresh, deep cleaned carpets and rugs',
     intro: 'Deep steam cleaning for carpets, area rugs and stairs. Add it to any clean or book it on its own.',
@@ -54,7 +54,7 @@ const S = [
     good: ['Move outs and move ins', 'Homes with pets or kids', 'Seasonal refreshes'],
     price: 'Carpet pricing depends on your area, so we quote it for you.',
     faq: [['How long until I can walk on it?', 'Usually a few hours. We will give you drying tips for your home.'], ['Can I add it to a cleaning?', 'Yes. Book it with any clean and we schedule it together.']],
-    cta: { label: 'Get my quote', href: '/cleaning?service=carpet#quote' }, lead: 'clean', svc: 'Carpet cleaning' },
+    cta: { label: 'Get my quote', href: '/home-services?service=carpet#quote' }, lead: 'clean', svc: 'Carpet cleaning' },
   { g: 'Home and lifestyle', slug: 'closet-organizing', name: 'Closet organizing', img: 'closet',
     h1: 'A closet that makes mornings easy',
     intro: 'We sort, edit and set up your closet so everything has a place and stays that way. Clothes, shoes, bags and accessories, organized around how you actually get dressed.',
@@ -62,7 +62,7 @@ const S = [
     good: ['Walk in and reach in closets', 'Seasonal wardrobe swaps', 'Moves and new homes'],
     price: 'Organizing is quoted by the project. Tell us about your closet and we send a personalized plan.',
     faq: [['Do I need to be home?', 'For the first session we recommend it, so we can sort with you.'], ['Do you bring bins and hangers?', 'We recommend what fits your space and can pick them up for you.']],
-    cta: { label: 'Build my plan', href: '/cleaning?service=homecare&hc=Closet%20organizing#quote' }, lead: 'clean', svc: 'Closet organizing' },
+    cta: { label: 'Build my plan', href: '/home-services?service=homecare&hc=Closet%20organizing#quote' }, lead: 'clean', svc: 'Closet organizing' },
   { g: 'Home and lifestyle', slug: 'pantry-organizing', name: 'Pantry organizing', img: 'pantry',
     h1: 'A pantry you can actually find things in',
     intro: 'Expired items out, shelves cleaned, food grouped and labeled so the whole family can find what they need and see what is running low.',
@@ -70,7 +70,7 @@ const S = [
     good: ['Busy family kitchens', 'New homes and kitchen remodels', 'Anyone tired of buying doubles'],
     price: 'Quoted by the project. Tell us about your pantry and we send a personalized plan.',
     faq: [['Can you keep it organized?', 'Yes. Add a quick pantry reset to your recurring cleans.'], ['Do you label?', 'Yes, with clean, simple labels.']],
-    cta: { label: 'Build my plan', href: '/cleaning?service=homecare&hc=Pantry%20organizing#quote' }, lead: 'clean', svc: 'Pantry organizing' },
+    cta: { label: 'Build my plan', href: '/home-services?service=homecare&hc=Pantry%20organizing#quote' }, lead: 'clean', svc: 'Pantry organizing' },
   { g: 'Home and lifestyle', slug: 'refrigerator-organizing', name: 'Refrigerator organizing', img: 'fridge',
     h1: 'A clean, organized fridge every week',
     intro: 'A full refrigerator cleanout and reset: shelves and drawers washed, old food tossed, and everything grouped so meals are easier to plan.',
@@ -78,7 +78,7 @@ const S = [
     good: ['Weekly meal preppers', 'Families and busy households', 'Before hosting or after the holidays'],
     price: 'Quoted by the project, or add it to any clean.',
     faq: [['Can this be part of my regular clean?', 'Yes. Add a fridge reset to any visit.'], ['Do you clean the freezer too?', 'Yes, on request.']],
-    cta: { label: 'Build my plan', href: '/cleaning?service=homecare&hc=Refrigerator%20cleanout%20and%20organizing#quote' }, lead: 'clean', svc: 'Refrigerator organizing' },
+    cta: { label: 'Build my plan', href: '/home-services?service=homecare&hc=Refrigerator%20cleanout%20and%20organizing#quote' }, lead: 'clean', svc: 'Refrigerator organizing' },
   { g: 'Home and lifestyle', slug: 'laundry-and-linens', name: 'Laundry and linens', img: 'laundry',
     h1: 'Laundry done, folded and put away',
     intro: 'Wash, dry, fold and put away, plus fresh linens and beds made, so you come home to a calm, finished house.',
@@ -86,7 +86,7 @@ const S = [
     good: ['Busy parents', 'Professionals with long weeks', 'Recurring cleaning members'],
     price: 'Add it to any clean, priced per load.',
     faq: [['Do you use my detergent?', 'Yes, or tell us your preference, including fragrance free.'], ['Can you change sheets every visit?', 'Yes. Add linens to your recurring plan.']],
-    cta: { label: 'Build my plan', href: '/cleaning?service=homecare&hc=Laundry%2C%20folding%20and%20putting%20away#quote' }, lead: 'clean', svc: 'Laundry and linens' },
+    cta: { label: 'Build my plan', href: '/home-services?service=homecare&hc=Laundry%2C%20folding%20and%20putting%20away#quote' }, lead: 'clean', svc: 'Laundry and linens' },
   { g: 'Maintenance', slug: 'home-repairs', name: 'Repairs and maintenance', img: 'repairs',
     h1: 'Repairs and maintenance for every need, big or small',
     intro: 'We are DRC Maintenance first. Drywall, doors, trim, fixtures and appliances, handled by one trusted team with clear pricing before any work starts.',
@@ -181,10 +181,10 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="/cleaning" class="logo"><img src="/img/drc-logo.png" alt="DRC Maintenance"><span>Home Services</span></a>
+  <a href="/home-services" class="logo"><img src="/img/drc-logo.png" alt="DRC Maintenance"><span>Home Services</span></a>
   <ul class="nl">
-    <li class="hm"><a href="/cleaning#services">Services</a><div class="menu"><div><b>Cleaning</b>${menu('Cleaning')}</div><div><b>Home and lifestyle</b>${menu('Home and lifestyle')}</div><div><b>Maintenance</b>${menu('Maintenance')}<a href="/">All DRC Maintenance services</a></div></div></li>
-    <li><a href="/cleaning#membership">Membership</a></li>
+    <li class="hm"><a href="/home-services#services">Services</a><div class="menu"><div><b>Cleaning</b>${menu('Cleaning')}</div><div><b>Home and lifestyle</b>${menu('Home and lifestyle')}</div><div><b>Maintenance</b>${menu('Maintenance')}<a href="/">All DRC Maintenance services</a></div></div></li>
+    <li><a href="/home-services#membership">Membership</a></li>
     <li><a href="#lead" class="btn">Get started</a></li>
   </ul>
 </div></nav>
@@ -231,7 +231,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="more">${others.map(o => `<a href="/services/${o.slug}"><img src="/img/services/${o.img}.jpg" alt="" loading="lazy"><span>${esc(o.name)}</span></a>`).join('')}</div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2026 Dedicated Resource Center LLC</span><span><a href="/cleaning">DRC Home Services</a> · <a href="/">DRC Maintenance</a> · <a href="/privacy.html">Privacy</a></span></div></footer>
+<footer><div class="wrap"><span>© 2026 Dedicated Resource Center LLC</span><span><a href="/home-services">DRC Home Services</a> · <a href="/">DRC Maintenance</a> · <a href="/privacy.html">Privacy</a></span></div></footer>
 
 <script>
 const $ = s => document.querySelector(s);

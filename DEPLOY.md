@@ -201,10 +201,10 @@ and the matching dropdown options in the Insurance & Compliance part of the form
 
 ---
 
-## DRC Cleaning page (/cleaning)
+## DRC Cleaning page (/home-services)
 
-`cleaning.html` is the cleaning division page with the instant-estimate quoter.
-Cloudflare serves it at `drcmaintenance.com/cleaning`.
+`home-services.html` is the cleaning division page with the instant-estimate quoter.
+Cloudflare serves it at `drcmaintenance.com/home-services`.
 
 - **Prices** all live in `cleaning-pricing.js` (client hourly rate, minimum,
   service and dirt-level multipliers, product upcharges, add-ons, recurring
@@ -215,7 +215,7 @@ Cloudflare serves it at `drcmaintenance.com/cleaning`.
 - Optional env vars:
   - `CLEANING_TO_EMAIL` sends cleaning leads to a different inbox.
   - `CLEANING_LEAD_WEBHOOK` also POSTs each lead as JSON (for the dashboard).
-- Link straight to a service with `/cleaning?service=move` (standard, deep,
+- Link straight to a service with `/home-services?service=move` (standard, deep,
   move, rental, student, hoarder, commercial).
 
 ## DRC Home Services lead flow (cleaning)

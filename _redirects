@@ -1,3 +1,7 @@
+# Home Services moved here Dec 2026. Old ads, texts and search results keep working.
+/cleaning /home-services 301
+/cleaning.html /home-services 301
+
 # Old Wix addresses that Google still lists
 /home / 301
 /homeowner-1 /property-maintenance 301

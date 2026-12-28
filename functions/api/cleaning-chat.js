@@ -1,4 +1,4 @@
-// Website chat on /cleaning: emails the office a branded DRC Home Services lead
+// Website chat on /home-services: emails the office a branded DRC Home Services lead
 // with rep coaching (add ons, follow up questions, call script, calculator link).
 // Uses the same Resend env vars as the other forms (RESEND_API_KEY, FROM_EMAIL, TO_EMAIL, CLEANING_TO_EMAIL).
 import { clientEmail } from '../lib/client-email.js';

@@ -89,8 +89,8 @@ const S = [
     cta: { label: 'Build my plan', href: '/cleaning?service=homecare&hc=Laundry%2C%20folding%20and%20putting%20away#quote' }, lead: 'clean', svc: 'Laundry and linens' },
   { g: 'Maintenance', slug: 'home-repairs', name: 'Repairs and maintenance', img: 'repairs',
     h1: 'Repairs and maintenance for every need, big or small',
-    intro: 'We are DRC Maintenance first. Leaks, fixtures, drywall, doors, HVAC and appliances, handled by one trusted team with clear pricing before any work starts.',
-    inc: ['Leaks, faucets, toilets and disposals', 'Drywall, patching and paint touch ups', 'Lights, fixtures and switches', 'Doors, locks and hardware', 'HVAC and appliance service', 'Photos of the finished work'],
+    intro: 'We are DRC Maintenance first. Drywall, doors, trim, fixtures and appliances, handled by one trusted team with clear pricing before any work starts.',
+    inc: ['Trim, caulk and small carpentry', 'Drywall, patching and paint touch ups', 'Lights, fixtures and switches', 'Doors, locks and hardware', 'Appliance service', 'Photos of the finished work'],
     good: ['Homeowners with a running repair list', 'Cleaning members who want repairs too', 'Landlords and property managers'],
     price: 'Send photos or a short video and we quote most jobs for free. You approve the price before any work starts.',
     faq: [['Do you need to come out to quote?', 'Usually not. Photos or a video are enough for most jobs.'], ['Is there a trip fee?', 'If a visit is needed, we tell you the cost upfront before anyone comes out.']],
@@ -124,6 +124,7 @@ function page(x) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>${esc(x.name)} | DRC Home Services in Dallas, Denver, Nashville and Phoenix</title>
+<link rel="canonical" href="https://drcmaintenance.com/services/${x.slug}">
 <meta name="description" content="${esc(x.intro)}">
 <meta property="og:title" content="${esc(x.name)} | DRC Home Services">
 <meta property="og:image" content="/img/services/${x.img}.jpg">

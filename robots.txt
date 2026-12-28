@@ -1,0 +1,6 @@
+# Everyone may read the public pages, including search engines and AI assistants.
+# Private pages are kept out with noindex (see _headers), not listed here.
+User-agent: *
+Allow: /
+
+Sitemap: https://drcmaintenance.com/sitemap.xml

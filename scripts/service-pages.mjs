@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
         <div><label for="e">Email *</label><input id="e" type="email" autocomplete="email" required></div>
         <div><label for="z">ZIP code *</label><input id="z" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></div>
         ${x.lead === 'maint' ? '' : '<div class="full"><label for="sz">Home size</label><select id="sz"><option value="">Choose one</option><option>Studio or 1 bed</option><option>2 beds</option><option>3 beds</option><option>4 beds</option><option>5+ beds</option></select></div>'}
-        <div class="full"><label for="m">${x.lead === 'maint' ? 'What needs attention? *' : 'Anything we should know?'}</label><textarea id="m" placeholder="${x.lead === 'maint' ? 'Example: kitchen faucet drips and the guest bathroom door will not latch.' : 'Rooms to focus on, preferred days, pets, products you like.'}"></textarea></div>
+        <div class="full"><label for="m">${x.lead === 'maint' ? 'What needs attention? *' : 'Anything we should know?'}</label><textarea id="m" placeholder="${x.lead === 'maint' ? 'Example: a hole in the hallway drywall and the guest bathroom door will not latch.' : 'Rooms to focus on, preferred days, pets, products you like.'}"></textarea></div>
       </div>
       <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">${x.lead === 'maint' ? 'Send my request' : 'Send my request'}</button>

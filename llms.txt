@@ -24,7 +24,7 @@
 - [Austin](https://drcmaintenance.com/areas/austin): Austin, Round Rock, Pflugerville, Leander, Liberty Hill, Kyle
 - [Kansas City](https://drcmaintenance.com/areas/kansas-city): Kansas City, Overland Park, Olathe, Lenexa, Shawnee, Lee's Summit, Blue Springs, Independence
 - [Denver and Colorado Springs](https://drcmaintenance.com/areas/denver-colorado-springs): Aurora, Lafayette, Laporte, Castle Rock, Colorado Springs, Peyton
-- [Clarksville](https://drcmaintenance.com/areas/clarksville-tn): Clarksville
+- [Nashville](https://drcmaintenance.com/areas/nashville-tn): Nashville, Antioch, Clarksville, Murfreesboro, Franklin, Goodlettsville
 
 ## Company
 

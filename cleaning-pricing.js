@@ -1,6 +1,6 @@
 // DRC Cleaning — instant estimate formula.
 //
-// This one file is loaded by the /cleaning page (to show the client a range)
+// This one file is loaded by the /home-services page (to show the client a range)
 // AND by functions/api/cleaning-quote.js (so the office email shows the same
 // numbers, worked out on the server). Change a price here and both update.
 //

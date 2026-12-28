@@ -9,3 +9,7 @@
 /blank /about 301
 /blank-3 /property-maintenance 301
 /blank-3-1 /property-maintenance 301
+
+# The Clarksville page became the Nashville area page
+/areas/clarksville-tn /areas/nashville-tn 301
+/areas/clarksville-tn.html /areas/nashville-tn 301

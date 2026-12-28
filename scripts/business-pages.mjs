@@ -130,13 +130,13 @@ const AREAS = [
     note: 'Recent Colorado work includes full rental turns in Colorado Springs and Peyton, appliance repair in Aurora, and sprinkler winterization in Lafayette and Laporte.',
     shots: ['kitchen', 'paint', 'tub'], also: ['make-ready-turns', 'property-maintenance'],
     faq: [['Do you handle full turns in Colorado?', 'Yes. We have completed turns in Colorado Springs and Peyton.'], ['Do you do sprinkler winterization?', 'Yes, for rental homes in the fall. Schedule early, before the first freeze.']] },
-  { slug: 'clarksville-tn', name: 'Clarksville', short: 'Clarksville, Tennessee', region: 'Tennessee', cities: ['Clarksville'],
-    title: 'Make-Readies & New-Build Cleaning in Clarksville, TN | DRC',
-    desc: 'Make-ready turns, new-construction cleaning and property maintenance for rental homes in Clarksville, Tennessee. One contact and photos of every room.',
-    intro: 'DRC Maintenance gets rental homes in Clarksville ready for the next resident, including brand-new homes that need the construction dust gone before move-in.',
-    note: 'We recently took five new homes in the Clarksville area from construction dust to move-in ready.',
+  { slug: 'nashville-tn', name: 'Nashville', short: 'Nashville, Tennessee', region: 'Tennessee', cities: ['Nashville', 'Antioch', 'Clarksville', 'Murfreesboro', 'Franklin', 'Goodlettsville'],
+    title: 'Property Maintenance & Make-Readies in Nashville, TN | DRC',
+    desc: 'Make-ready turns, new-construction cleaning and property maintenance for rental homes across the Nashville area, including Antioch, Murfreesboro and Clarksville.',
+    intro: 'DRC Maintenance serves the whole Nashville area, from Antioch, Franklin and Murfreesboro up through Goodlettsville and Clarksville. We get rental homes ready for the next resident and handle repairs in between.',
+    note: 'Recent Nashville area work includes a maintenance work order in Antioch and five new homes in Clarksville taken from construction dust to move-in ready.',
     shots: ['ckitchen', 'cliving', 'paint'], also: ['make-ready-turns', 'property-maintenance'],
-    faq: [['What is in a new-build clean?', 'Kitchens, cabinets, showers, vanities, floors, carpet, blinds, sills and closets, with photos of the finished rooms.'], ['Can you clean several homes in a row?', 'Yes. Send the addresses and move-in dates and we schedule them together.']] },
+    faq: [['Do you cover all of the Nashville area?', 'Yes. We work in Nashville and the towns around it, out to Murfreesboro and Clarksville. Send the address and we confirm.'], ['What is in a new-build clean?', 'Kitchens, cabinets, showers, vanities, floors, carpet, blinds, sills and closets, with photos of the finished rooms.'], ['Can you clean several homes in a row?', 'Yes. Send the addresses and move-in dates and we schedule them together.']] },
 ];
 
 const ORG = {
@@ -241,7 +241,7 @@ for (const a of AREAS) {
 }
 {
   const path = '/service-areas'; urls.push(path);
-  out('service-areas.html', page({ path, title: 'Service Areas: Texas, Kansas City, Colorado & Tennessee | DRC', desc: 'Where DRC Maintenance works: Dallas-Fort Worth, San Antonio, Austin, Kansas City, Denver, Colorado Springs and Clarksville, Tennessee. See the cities in each area.',
+  out('service-areas.html', page({ path, title: 'Service Areas: Texas, Kansas City, Colorado & Tennessee | DRC', desc: 'Where DRC Maintenance works: Dallas-Fort Worth, San Antonio, Austin, Kansas City, Denver, Colorado Springs and Nashville. See the cities in each area.',
     crumbs: [['Home', '/'], ['Service areas', path]], graph: [],
     body: hero('Where DRC Maintenance works', 'We are based in the Dallas-Fort Worth area and work in Texas, Kansas City, Colorado and Tennessee. Pick your area, or send the address and we will confirm.', 'kitchen') +
       `<section><div class="wrap"><h2>Areas and cities</h2><ul class="list">${AREAS.map(a => `<li><a href="/areas/${a.slug}"><b>${a.name}</b></a>: ${a.cities.join(', ')}</li>`).join('')}</ul></div></section>` + form('Service areas', 'Property maintenance') }));

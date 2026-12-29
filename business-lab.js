@@ -36,8 +36,18 @@
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!v('w1') || !v('w4') || !/^\S+@\S+\.\S+$/.test(v('w2'))) { msg.textContent = 'Please add your first name, your trade and a valid email.'; return; }
-    if (!ready.hidden && !$('w9').checked) { msg.textContent = 'Please tick the box to request an onboarding call.'; return; }
+    // Say what is wrong next to each box, then put the visitor on the first one.
+    const wrong = [];
+    const need = (id, ok, text) => {
+      const f = $(id); $('e' + id.slice(1)).textContent = ok ? '' : text;
+      if (ok) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); wrong.push(f); }
+    };
+    need('w1', v('w1'), 'Please add your first name.');
+    need('w4', v('w4'), 'Please add your trade, like roofing or plumbing.');
+    need('w2', /^\S+@\S+\.\S+$/.test(v('w2')), 'Please add your email, like name@example.com.');
+    need('w9', ready.hidden || $('w9').checked, 'Please tick the box to request an onboarding call.');
+    msg.textContent = '';
+    if (wrong.length) { wrong[0].focus(); return; }
     send.disabled = true; label('Sending'); msg.textContent = '';
     try {
       const r = await fetch('/api/business-lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({

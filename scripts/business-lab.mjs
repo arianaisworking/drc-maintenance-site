@@ -53,7 +53,7 @@ const pic = (f, w, h, alt, pos = '') => `<div class="art"><img src="/img/site/${
 // Our own phone system at work, playing by itself on a loop (business-lab.js). Finished as written here, so it
 // also reads right with reduced motion on or no script. The customer and address are made up.
 const say = (who, t) => `<p class="m ${who}"><span>${t}</span><i class="dots"><b></b><b></b><b></b></i></p>`;
-const PHONE = `<div class="art chat"><img src="/img/site/team.webp" width="900" height="600" alt=""><div class="phone" id="phone" role="img" aria-label="DRC's AI phone system at work. Daniel took a call for you: Sam at 412 Oak Street has a fence down and wants it looked at this week. Dave texts Sam: So sorry about your fence! Of course we can come look. Does tomorrow at 9:00 AM work? Sam says yes, and the visit is booked for tomorrow at 9 AM."><div aria-hidden="true">
+const PHONE = `<div class="art chat"><img src="/img/site/team.webp" width="900" height="600" alt=""><div class="phone" id="phone" role="img" aria-label="DRC's AI phone system at work. Daniel took a call for you: Sam at 412 Oak Street has a fence down and wants it looked at this week. Dave texts Sam: Hi Sam, so sorry about your fence! Of course we can come look. Does tomorrow at 9:00 AM work? Sam: Yes please! The dogs are stuck inside. Dave: You are all set, Sam. We will text you on the way. Visit booked for tomorrow, 9:00 AM."><div aria-hidden="true">
 <p class="st"><b>2:14</b><svg viewBox="0 0 62 14" width="62" height="14"><path fill="currentColor" d="M0 9h3v5H0zm5-3h3v8H5zm5-3h3v11h-3zm5-3h3v14h-3z"/><rect x="33" y="1" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="35.5" y="3.5" width="16" height="7" rx="1.5" fill="currentColor"/><path fill="currentColor" d="M59.5 5h2v4h-2z"/></svg></p>
 <div class="log"><p class="m took"><span><b>Daniel took a call for you</b>Sam, new customer. Fence is down. 412 Oak Street. Wants it looked at this week.</span></p>
 <p class="m now"><span>Dave is texting Sam</span></p>
@@ -106,6 +106,7 @@ const head = (path, title, desc, extra = '') => `<!DOCTYPE html>
 <script type="module">import { initTracking } from '/tracking.js'; initTracking();</script>${extra}
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <nav aria-label="Main"><div class="w">
   <a class="mark" href="/business-lab"><img src="/img/site/logo.webp" width="66" height="44" alt="DRC"><span>Business Lab</span></a>
   <ul><li><a href="/business-lab#shop">Shop</a></li><li><a href="/business-lab#workshop">Workshop</a></li><li><a href="/business-lab#library">Library</a></li><li><a href="/business-lab#ads">Ads</a></li><li><a href="${GROUP}" target="_blank" rel="noopener">Community</a></li></ul>
@@ -118,7 +119,7 @@ const foot = `<footer><div class="w"><div><b>DRC Business Lab</b><p>By Dedicated
 const price = p => p.price ? `<p class="price">${p.from ? '<small class="fr">Starts at</small>' : ''}${p.price}${p.per ? ` <small>${p.per}</small>` : ''}</p>` : DRAFT ? '<p class="price"><mark>Price to be set</mark></p>' : '<p class="price ask1">Ask for a quote</p>';
 
 const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contractors', 'Workshops, coaching, websites and full system builds for contractors, plus a free library on how we built our own company with AI.')
-+ `<main>
++ `<main id="main" tabindex="-1">
 <header class="hero"><div class="w">
   <div class="say"><h1 class="rise"><span><i>Take work</i></span> <span><i>off your plate.</i></span></h1>
   <p>Not more apps. Not more typing into your phone. Real systems for contractors, from a company that runs jobs every day and built its own.</p>
@@ -132,10 +133,10 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 </div></header>
 
 <section id="shop"><div class="w"><div class="top"><h2>Pick your speed</h2><p>Learn it in a group. Learn it one-on-one. Or hand it to us.</p></div>
-<div class="shop">${SHOP.map(p => `${p.want === 'One-on-one coaching' ? COST : ''}<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
+<div class="shop">${SHOP.map(p => `${p.want === 'One-on-one coaching' ? COST : ''}<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}" aria-haspopup="dialog" aria-label="${p.btn}: ${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
 
 <section class="run" id="workshop"><div class="w"><div class="top"><h2>Join our workshops</h2><div><p>See what AI can do for your business while the other contractors in town are still figuring it out.</p><p class="how">90 minutes. Live online. Hands-on. Beginners welcome.</p></div></div>
-<ol class="levels">${LEVELS.map(([n, t, does, cost, want, runs]) => `<li><div><h3>${n}</h3><p>${t}</p></div><ul>${does.map(x => `<li>${x}</li>`).join('')}</ul><div class="go">${cost ? `<p class="price">${cost} <small>a seat</small></p>` : ''}<button class="btn" type="button" data-pick="${want}">Join the waiting list</button><p class="seats">${runs}</p></div></li>`).join('')}</ol>
+<ol class="levels">${LEVELS.map(([n, t, does, cost, want, runs]) => `<li><div><h3>${n}</h3><p>${t}</p></div><ul>${does.map(x => `<li>${x}</li>`).join('')}</ul><div class="go">${cost ? `<p class="price">${cost} <small>a seat</small></p>` : ''}<button class="btn" type="button" data-pick="${want}" aria-haspopup="dialog" aria-label="Join the waiting list: ${n} workshop">Join the waiting list</button><p class="seats">${runs}</p></div></li>`).join('')}</ol>
 <div class="bring"><h3>Before you come</h3><ul><li><b>Have an AI subscription.</b> We like Claude best for business. ChatGPT is great for visuals and for checking work. Muse is great for social media and personal tasks.</li><li><b>Know how your business runs.</b> How a job comes in, how it gets done, how you get paid. That matters more than any tool.</li></ul></div></div></section>
 
 <section class="lib" id="library"><div class="w"><div class="top"><h2>The Library of Resources</h2><p>How we built DRC with AI, chapter by chapter, starting from the chat box. It is free. Most people will read it and do nothing. Be the one who does something.</p></div>
@@ -144,13 +145,13 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <section class="ads" id="ads"><div class="w"><div class="why"><h2>Ads are how strangers find you</h2>
 <p>Word of mouth is great until it goes quiet. Ads put your name in front of people who have never heard of you, in the towns you want to work, in the weeks you need the work. If you want to grow past who you know, they belong in the plan.</p>
 <p>AI changes how fast you can move. It can research your market, draft the ads, make versions and read the numbers every morning. It still needs somebody who knows what to ask for and when to say no.</p>
-<div class="hand"><h3>Rather be on the job?</h3><p>Here is the road. You can drive it, or we can.</p><button class="btn" type="button" data-pick="Ads">Have us handle my ads</button></div></div>
+<div class="hand"><h3>Rather be on the job?</h3><p>Here is the road. You can drive it, or we can.</p><button class="btn" type="button" data-pick="Ads" aria-haspopup="dialog">Have us handle my ads</button></div></div>
 <div><h3 class="rh">The roadmap</h3><ol class="road">${ADS.map(([t, d, us]) => `<li><h4>${t}</h4><p>${d}</p>${us ? `<p class="us">${us}</p>` : ''}</li>`).join('')}</ol>
-<p class="loop">That is one round. Good ads are this, over and over, while you still have jobs to run. You can learn it. Or keep your weekends, and let us do it.</p><button class="btn endb" type="button" data-pick="Ads">Have us handle my ads</button></div></div></section>
+<p class="loop">That is one round. Good ads are this, over and over, while you still have jobs to run. You can learn it. Or keep your weekends, and let us do it.</p><button class="btn endb" type="button" data-pick="Ads" aria-haspopup="dialog">Have us handle my ads</button></div></div></section>
 
 <section class="scale" id="scale"><div class="w"><div><h2>Then we help you scale</h2><p>The workshop fixes one leak. When you are ready to grow, you pick how much of it you want to carry.</p>
 <ol><li><b>Learn it</b>Take the workshop, use the library, and run it yourself.</li><li><b>Build it</b>We set up your whole system and train your people to run it.</li><li><b>Hand it over</b>We assign an AI operator to your team to help run the day to day, and you run the jobs.</li></ol></div>
-<div class="office"><p class="tag">Back office for contractors</p><h3>You do the work. We keep it moving.</h3><p class="op">Your AI operator is assigned to your team and runs the systems behind it:</p><ul><li>New leads answered and followed up</li><li>Estimates and visits on the calendar</li><li>Finished jobs flagged, so your invoice goes out on time</li><li>Reviews asked for and your Google listing kept fresh</li><li>Outreach to property managers and businesses near you</li></ul><p>Your company, your name, your customers, your money. You keep your own accounting and payments. We can connect your books to the system we build, and we recommend you stay in charge of them.</p><button class="btn" type="button" data-pick="Back office">Ask about back office</button></div></div></section>
+<div class="office"><p class="tag">Back office for contractors</p><h3>You do the work. We keep it moving.</h3><p class="op">Your AI operator is assigned to your team and runs the systems behind it:</p><ul><li>New leads answered and followed up</li><li>Estimates and visits on the calendar</li><li>Finished jobs flagged, so your invoice goes out on time</li><li>Reviews asked for and your Google listing kept fresh</li><li>Outreach to property managers and businesses near you</li></ul><p>Your company, your name, your customers, your money. You keep your own accounting and payments. We can connect your books to the system we build, and we recommend you stay in charge of them.</p><button class="btn" type="button" data-pick="Back office" aria-haspopup="dialog">Ask about back office</button></div></div></section>
 
 <section class="letter"><div class="w"><img src="/img/site/hero.webp" width="1000" height="435" alt="DRC Maintenance truck parked in front of an apartment community">
 <div><h2>We're not coders. We're business owners.</h2>
@@ -166,18 +167,18 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <div><h3>Can I just do this myself?</h3><p>Yes, and we want you to. That is why the library is free. When you would rather have it done, we're here.</p></div></div></div></section>
 </main>
 <dialog id="order" aria-labelledby="oh"><form id="wf" novalidate><button class="x" type="button" aria-label="Close">&times;</button>
-<h2 id="oh">Join the waiting list</h2><p id="on"></p><div class="f">
+<h2 id="oh">Join the waiting list</h2><p id="on"></p><p class="need">Please fill in every box that is not marked optional.</p><div class="f">
 <div class="full"><label for="w8">I want</label><select id="w8">${SHOP.map(p => `<option value="${p.want}">${p.tag}: ${p.name}</option>`).join('')}<option value="Intermediate workshop">Live workshop: Intermediate</option><option value="Advanced workshop">Live workshop: Advanced</option><option value="Back office">Back office: run it for me</option><option value="Ads">Ads: run them for me</option></select></div>
-<div><label for="w1">First name</label><input id="w1" autocomplete="given-name" maxlength="80" required></div>
-<div><label for="w4">Trade</label><input id="w4" maxlength="80" required></div>
-<div class="full"><label for="w2">Email</label><input id="w2" type="email" autocomplete="email" maxlength="160" required></div>
+<div><label for="w1">First name</label><input id="w1" autocomplete="given-name" maxlength="80" required aria-describedby="e1"><p class="er" id="e1"></p></div>
+<div><label for="w4">Trade</label><input id="w4" maxlength="80" required aria-describedby="e4"><p class="er" id="e4"></p></div>
+<div class="full"><label for="w2">Email</label><input id="w2" type="email" autocomplete="email" maxlength="160" required aria-describedby="e2"><p class="er" id="e2"></p></div>
 <div><label for="w7">Phone (optional)</label><input id="w7" type="tel" autocomplete="tel" maxlength="40"></div>
 <div><label for="w3">Business (optional)</label><input id="w3" autocomplete="organization" maxlength="120"></div>
 <div class="full"><label for="w5">Biggest headache right now (optional)</label><textarea id="w5" maxlength="1000"></textarea></div>
-<div class="full" id="ready" hidden><label class="chk"><input type="checkbox" id="w9"> I understand this is an investment and I am ready to move forward.</label></div>
+<div class="full" id="ready" hidden><label class="chk"><input type="checkbox" id="w9" aria-describedby="e9"> I understand this is an investment and I am ready to move forward.</label><p class="er" id="e9"></p></div>
 <div hidden><label for="w6">Leave this empty</label><input id="w6" tabindex="-1" autocomplete="off"></div></div>
 <p class="agree"><span id="agree">${CONSENT}</span> <a href="/privacy">Privacy policy</a></p>
-<p id="msg" role="status"></p><button class="btn" type="submit" aria-describedby="agree"><span>Send</span></button></form></dialog>
+<p id="msg" role="alert"></p><button class="btn" type="submit" aria-describedby="agree"><span>Send</span></button></form></dialog>
 ` + foot + '<script src="/business-lab.js" defer></script>\n</body>\n</html>\n';
 writeFileSync('business-lab.html', store);
 
@@ -189,7 +190,7 @@ mkdirSync('business-lab', { recursive: true });
 CHAPTERS.forEach((c, i) => {
   const next = CHAPTERS[i + 1];
   writeFileSync(`business-lab/${c.slug}.html`, head(`/business-lab/${c.slug}`, `${c.title} | DRC Business Lab`, c.blurb.replace(/"/g, '&quot;'))
-  + `<main><header class="chap" style="background:${ICON[c.cover][0]};color:${[B, O].includes(ICON[c.cover][0]) ? K : '#fff'}"><div class="w"><div><p>Chapter ${i + 1} of ${CHAPTERS.length}</p><h1>${c.title}</h1><p>${c.blurb}</p></div>${cover(c)}</div></header>
+  + `<main id="main" tabindex="-1"><header class="chap" style="background:${ICON[c.cover][0]};color:${[B, O].includes(ICON[c.cover][0]) ? K : '#fff'}"><div class="w"><div><p>Chapter ${i + 1} of ${CHAPTERS.length}</p><h1>${c.title}</h1><p>${c.blurb}</p></div>${cover(c)}</div></header>
 <div class="w read"><article>${c.body.map(block).join('\n')}
 <section class="act"><h2>Do this today</h2><ol>${c.act.map(a => `<li>${a}</li>`).join('')}</ol></section>
 ${next ? `<a class="next" href="/business-lab/${next.slug}">${cover(next)}<span>Next chapter<b>${next.title}</b></span></a>` : `<a class="next" href="/business-lab#shop"><span>You read the whole thing<b>Now go build it. Pick your speed.</b></span></a>`}</article>

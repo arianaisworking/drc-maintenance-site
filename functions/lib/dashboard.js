@@ -56,13 +56,17 @@ export async function sendLeadToDashboard(env, lead, est, extraNotes = []) {
 // never into drc_jobs: DRC Phone texts every Home Services lead as a homeowner.
 export async function sendLabLeadToDashboard(env, lead) {
   if (!env.DRC_DASH_MCP_URL) return false;
+  // The lead list is on the maintenance side, so drop a Home Services ending (/hs) if the address has one.
+  const url = env.DRC_DASH_MCP_URL.trim().replace(/\/+$/, '').replace(/\/hs$/, '');
   try {
-    const r = await fetch(env.DRC_DASH_MCP_URL, {
+    const r = await fetch(url, {
       method: 'POST', signal: AbortSignal.timeout(6000),
       headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'lab_lead_save', arguments: lead } }),
     });
     const out = await r.json();
-    return !!(r.ok && out.result && !out.result.isError);
-  } catch { return false; }
+    const ok = !!(r.ok && out.result && !out.result.isError);
+    if (!ok) console.log('Business Lab lead not saved', r.status, out.error?.message || out.result?.content?.[0]?.text || '');
+    return ok;
+  } catch (e) { console.log('Business Lab lead not saved', String(e?.name)); return false; }
 }

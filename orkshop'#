@@ -1,1 +1,0 @@
-for(const w of [1366,390]){const p=await b.newPage({viewport:{width:w,height:900},reducedMotion:'reduce'});await p.goto('http://localhost:8129/business-lab',{waitUntil:'networkidle'});await p.addStyleTag({content:'nav{display:none!important}'});await p.locator(').screenshot({path:`/tmp/t/c${w}.png`})}

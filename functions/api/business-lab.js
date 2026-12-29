@@ -10,6 +10,7 @@ const WANTS = {
   'Group workshop': 'You are on the list for our first live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
   'One-on-one coaching': 'You asked about one-on-one coaching. We will email you with the details and times to talk.',
   'One-off service': 'You asked us to take care of one project for you. We will email you with a few questions so we understand what you need.',
+  'Ads': 'You asked about having us handle your ads. We will email you with times to talk.',
   'Back office': 'You asked about having us run your back office. We will email you with times to talk.',
   'Full build-out': 'You asked for an onboarding call for a full build-out. We will email you with times to talk.',
 };

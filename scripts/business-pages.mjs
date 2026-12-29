@@ -7,7 +7,10 @@
 //   no "GC license", no client or vendor names, no reviews or numbers we cannot show,
 //   no em dashes. Only list a city once DRC has had a work order there, and only
 //   describe a job as done when DRC Dash shows the repair itself was paid for, not just a visit fee.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+// Phones keep css and js for four hours, so a new version needs a new address.
+const ver = createHash('sha1').update(readFileSync(new URL('../css/pages.css', import.meta.url))).update(readFileSync(new URL('../pages.js', import.meta.url))).digest('hex').slice(0, 8);
 
 const SITE = 'https://drcmaintenance.com';
 const PHONE = '(940) 240-8882', TEL = '+19402408882', EMAIL = 'claudia@drcmaintenance.com';
@@ -199,7 +202,7 @@ function page({ path, title, desc, body, graph, crumbs }) {
 <meta property="og:image" content="${SITE}/img/site/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/drc-logo.png">
-<link rel="stylesheet" href="/css/pages.css">
+<link rel="stylesheet" href="/css/pages.css?v=${ver}">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>
 <script type="module">import { initTracking } from '/tracking.js'; initTracking();</script>
 </head>
@@ -210,7 +213,7 @@ ${crumbs ? `<div class="wrap crumb" style="padding-bottom:16px">${crumbs.map(([n
 ${body}
 </main>
 ${footer}
-<script src="/pages.js" defer></script>
+<script src="/pages.js?v=${ver}" defer></script>
 </body>
 </html>
 `;

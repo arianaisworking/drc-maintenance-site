@@ -19,7 +19,7 @@ nav li a:hover{color:var(--g)}
 .btn{display:inline-block;background:var(--g);color:#fff!important;padding:14px 24px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--gd)}
 .btn.line{background:transparent;border:2px solid rgba(242,236,220,.6);padding:12px 22px}
-:focus-visible{outline:3px solid #7fb98d;outline-offset:2px}
+.hero :focus-visible,footer :focus-visible{outline-color:#9fd6ae!important}:focus-visible{outline:3px solid #2f8a4a;outline-offset:2px}
 .menu{display:none;background:none;border:2px solid var(--n);border-radius:6px;color:var(--n);font:600 15px Inter,sans-serif;padding:9px 14px}
 .hero{background:var(--n);color:var(--cream);padding:64px 0}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}
@@ -52,7 +52,7 @@ section.tint{background:var(--cream)}
 form{background:#fff;border:1px solid var(--border);border-radius:8px;padding:28px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:14px}.f .full{grid-column:1/-1}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:5px;color:var(--n)}
-input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 13px;border:1.5px solid #cfcab8;border-radius:6px;background:#fff;color:var(--text)}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px 13px;border:1.5px solid #8b8d84;border-radius:6px;background:#fff;color:var(--text)}
 textarea{min-height:100px;resize:vertical}
 form .btn{width:100%;margin-top:16px}
 #msg{margin-top:12px;font-weight:600}
@@ -64,3 +64,5 @@ footer a{color:rgba(242,236,220,.85);text-decoration:none}footer a:hover{text-de
 @media(max-width:900px){.hero .wrap,.two{grid-template-columns:1fr}.steps,.work,.links,footer .wrap{grid-template-columns:1fr 1fr}
 .menu{display:block}nav ul{display:none;width:100%;flex-direction:column;align-items:flex-start;padding:4px 0 20px}nav ul.open{display:flex}}
 @media(max-width:560px){.wrap{padding:0 18px}section{padding:46px 0}.hero{padding:40px 0}.steps,.work,.links,.f,footer .wrap{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

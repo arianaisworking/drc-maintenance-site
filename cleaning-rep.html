@@ -92,7 +92,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
     <div style="margin-top:12px"><label for="bIncludes">What's included (the customer sees this)</label><textarea id="bIncludes"></textarea></div>
     <div style="margin-top:12px"><label for="bInfo">Customer notes from the questionnaire (office only)</label><textarea id="bInfo"></textarea></div>
     <div class="row"><button class="btn" id="make">Create agreement link</button></div>
-    <p class="err" id="err"></p>
+    <p class="err" id="err" role="alert"></p>
     <div class="out" id="out">
       <label for="link">Agreement link</label><input id="link" readonly>
       <div class="row"><button class="btn soft" id="copy">Copy link</button><a class="btn soft" id="sms">Text it</a><a class="btn soft" id="mail">Email it</a></div>
@@ -124,7 +124,7 @@ fill('#pets', P.pets, q.get('pets') || 'none');
 fill('#products', P.products, q.get('products') || 'drc');
 ['sqft', 'bedrooms', 'bathrooms'].forEach(k => { if (q.get(k)) $('#' + k).value = q.get(k); });
 let pre = {}; try { pre = JSON.parse(q.get('addons') || '{}'); } catch {}
-$('#addons').innerHTML = Object.entries(P.addons).map(([k, a]) => `<div><span>${a.label}<br><small style="color:var(--muted)">${a.quote ? 'quote for area' : '+$' + a.add}</small></span><input type="number" min="0" max="20" data-k="${k}" value="${pre[k] || 0}"></div>`).join('');
+$('#addons').innerHTML = Object.entries(P.addons).map(([k, a]) => `<div><span>${a.label}<br><small style="color:var(--muted)">${a.quote ? 'quote for area' : '+$' + a.add}</small></span><input type="number" min="0" max="20" data-k="${k}" aria-label="${a.label}" value="${pre[k] || 0}"></div>`).join('');
 try { $('#bRep').value = localStorage.getItem('drcRep') || ''; } catch {}
 $('#bPref').value = q.get('pref') || ''; $('#bInfo').value = q.get('info') || '';
 $('#bName').value = q.get('name') || ''; $('#bEmail').value = q.get('email') || ''; $('#bPhone').value = q.get('phone') || ''; $('#bAddress').value = q.get('address') || '';

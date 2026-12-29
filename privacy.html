@@ -16,7 +16,7 @@
   --n:#0E2240;--nm:#173357;
   --cream:#F2ECDC;
   --w:#ffffff;--off:#FAF7EF;
-  --gray:#637085;--border:#e3e0d2;--text:#1a1a14;
+  --gray:#566277;--border:#e3e0d2;--text:#1a1a14;
 }
 html{scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
@@ -50,7 +50,7 @@ nav{
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%, rgba(46,107,62,.25) 0%, transparent 55%)}
 .hero-eyebrow{position:relative;z-index:1;font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gl);margin-bottom:14px}
 .hero h1{position:relative;z-index:1;font-family:'Oswald',system-ui,sans-serif;font-size:clamp(36px,6vw,58px);line-height:1.05;font-weight:700;color:var(--cream);text-transform:uppercase;letter-spacing:.01em}
-.hero .updated{position:relative;z-index:1;margin-top:14px;font-size:13px;color:rgba(242,236,220,.5)}
+.hero .updated{position:relative;z-index:1;margin-top:14px;font-size:13px;color:rgba(242,236,220,.66)}
 
 .content{padding:72px 48px 96px;max-width:760px;margin:0 auto}
 .content h2{
@@ -69,13 +69,13 @@ nav{
 footer{background:var(--n);padding:56px 48px 28px}
 .fg{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:44px}
 .foot-logo img{height:58px;width:auto}
-.fb p{font-size:13px;color:rgba(242,236,220,.4);line-height:1.7;max-width:260px;margin-top:14px}
-.fc h5{font-family:'Oswald',system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,220,.3);margin-bottom:14px}
+.fb p{font-size:13px;color:rgba(242,236,220,.66);line-height:1.7;max-width:260px;margin-top:14px}
+.fc h5{font-family:'Oswald',system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,220,.66);margin-bottom:14px}
 .fc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.fc a{font-size:13px;color:rgba(242,236,220,.5);text-decoration:none;transition:color .2s}
+.fc a{font-size:13px;color:rgba(242,236,220,.66);text-decoration:none;transition:color .2s}
 .fc a:hover{color:var(--gl)}
-.fbot{border-top:1px solid rgba(242,236,220,.08);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:rgba(242,236,220,.3);letter-spacing:.04em}
-.fbot a{color:rgba(242,236,220,.3);text-decoration:none}
+.fbot{border-top:1px solid rgba(242,236,220,.08);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:rgba(242,236,220,.66);letter-spacing:.04em}
+.fbot a{color:rgba(242,236,220,.66);text-decoration:none}
 .fbot a:hover{color:var(--gl)}
 
 @media(min-width:640px){ .fg{grid-template-columns:2fr 1fr 1fr} }
@@ -88,6 +88,8 @@ footer{background:var(--n);padding:56px 48px 28px}
   .hamburger{display:flex}
 }
 @media(max-width:639px){.navlinks.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:18px;padding:22px 20px;background:var(--cream);border-bottom:1px solid var(--border)}.navlinks.open .nav-cta{display:inline-block}}
+:focus-visible{outline:3px solid #2f8a4a;outline-offset:2px}footer :focus-visible,.hero :focus-visible{outline-color:#9fd6ae}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <script type="module">import { initTracking } from '/tracking.js'; initTracking();</script>
 </head>
@@ -105,6 +107,7 @@ footer{background:var(--n);padding:56px 48px 28px}
   </ul>
   <button class="hamburger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
+<main id="main">
 
 <section class="hero">
   <div class="hero-eyebrow">Legal</div>
@@ -162,6 +165,7 @@ footer{background:var(--n);padding:56px 48px 28px}
 
 </section>
 
+</main>
 <footer>
   <div class="fg">
     <div class="fb">

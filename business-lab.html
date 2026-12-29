@@ -3,44 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DRC Business Lab: Free AI Workshops for Contractors</title>
-<meta name="description" content="Free live online workshops for contractors from DRC Business Lab. Learn simple AI steps that help you answer leads, follow up and win more jobs.">
+<title>DRC Business Lab: AI Tips and Workshops for Contractors</title>
+<meta name="description" content="Free AI tips and prompts for contractors, live group workshops, one-on-one coaching and done-for-you setup from DRC Business Lab.">
 <link rel="canonical" href="https://drcmaintenance.com/business-lab">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DRC Maintenance">
-<meta property="og:title" content="DRC Business Lab: Free AI Workshops for Contractors">
-<meta property="og:description" content="Free live online workshops for contractors from DRC Business Lab. Learn simple AI steps that help you answer leads, follow up and win more jobs.">
+<meta property="og:title" content="DRC Business Lab: AI Tips and Workshops for Contractors">
+<meta property="og:description" content="Free AI tips and prompts for contractors, live group workshops, one-on-one coaching and done-for-you setup from DRC Business Lab.">
 <meta property="og:url" content="https://drcmaintenance.com/business-lab">
 <meta property="og:image" content="https://drcmaintenance.com/img/site/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/drc-logo.png">
 <link rel="stylesheet" href="/css/pages.css">
 <script type="module">import { initTracking } from '/tracking.js'; initTracking();</script>
+<style>
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px;margin-top:22px}
+.opt{background:#fff;border:1px solid #ddd8c8;border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.opt p{margin:0}.opt .go{margin-top:auto;padding-top:8px}
+.price{font-weight:700}.todo{background:#ffe08a;padding:2px 8px;border-radius:4px}
+.copy{white-space:pre-line}
+</style>
 </head>
 <body>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="/"><img src="/img/site/logo.webp" width="90" height="60" alt="DRC Maintenance home"></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nl">Menu</button>
-  <ul id="nl"><li><a href="/vendors">Work with us</a></li><li><a href="/about">About</a></li><li><a class="btn" href="#signup">Save my free seat</a></li></ul>
+  <ul id="nl"><li><a href="#free">Free tips</a></li><li><a href="#options">Options</a></li><li><a href="#workshop">Workshop</a></li><li><a class="btn" href="#signup">Get started</a></li></ul>
 </div></nav>
 <main>
 <div class="wrap crumb" style="padding-bottom:16px"><a href="/">Home</a> / DRC Business Lab</div>
-<header class="hero"><div class="wrap"><div><h1>DRC Business Lab</h1><p>Free live workshops for contractors. We show you simple ways to use AI to answer leads faster, follow up and spend less time on paperwork. You build it with us on the call.</p><div class="acts"><a class="btn" href="#signup">Save my free seat</a><a class="btn line" href="https://www.facebook.com/groups/1577916047013189/" target="_blank" rel="noopener">Join the Facebook group</a></div></div>
-<div><h2 style="color:#fff">What you get</h2><ul class="list"><li><b style="color:#fff">Live help:</b> one hour, online, step by step</li><li><b style="color:#fff">Something finished:</b> you leave with it working on your phone</li><li><b style="color:#fff">A free group:</b> contractors sharing tips and questions</li></ul></div></div></header>
-<section><div class="wrap two"><div><h2>First workshop: never miss a lead again</h2><p class="lede">A missed call can turn into someone else's job. In one hour we fix what happens next.</p></div><div><h3>You leave with</h3><ul class="list"><li><b>A missed-call text</b> saved on your phone and ready to send</li><li><b>Three follow-up messages</b> for the leads who go quiet</li><li><b>An AI prompt</b> that drafts replies the way you talk</li><li><b>A simple lead list</b> so nobody gets forgotten</li></ul></div></div></section>
-<section class="tint"><div class="wrap"><h2>How it works</h2><ol class="steps"><li><h3>Save your seat</h3><p>Tell us where to send the link. It takes less than a minute.</p></li><li><h3>Get the date by email</h3><p>We send the date, the time and your Google Meet link.</p></li><li><h3>Do it with us live</h3><p>Bring your phone. We build each piece together.</p></li><li><h3>Keep going</h3><p>Ask questions in the group, or book a call if you want us to set it up for you.</p></li></ol></div></section>
-<section id="signup"><div class="wrap two">
-<div><h2>Save my free seat</h2><p class="lede">It is free and online, and you do not need to know anything about AI.</p><p>DRC Business Lab is run by Dedicated Resource Center, the family-owned company behind DRC Maintenance. We work with contractors every day.</p><p style="margin-top:14px">Questions? Email <a href="mailto:claudia@drcmaintenance.com">claudia@drcmaintenance.com</a>.</p></div>
+<header class="hero"><div class="wrap"><div><p style="margin:0 0 10px;font-weight:700">DRC Business Lab, for contractors</p><h1>Get the job.<br>Get paid.<br>Get home.</h1><p>You are good at the work. The missed calls, late quotes and paperwork at night are what cost you. We show you how to put AI on it, in plain English.</p><div class="acts"><a class="btn" href="#options">See your options</a><a class="btn line" href="#free">Grab the free stuff</a></div></div></div></header>
+<section id="free"><div class="wrap"><h2>Free. Use it today.</h2><p class="lede">Copy it, swap the words in brackets, and send it from the truck.</p><div class="opts"><div class="opt"><h3>Missed-call text</h3><p class="copy" id="c1">Hi, this is [name] with [business]. Sorry I missed you, I'm on a job. What do you need done, and what city are you in?</p><p class="go"><button class="btn" type="button" data-copy="c1">Copy</button></p></div><div class="opt"><h3>AI prompt: reply to a new lead</h3><p class="copy" id="c2">You help me reply to new customers. I'm a [trade] in [city]. I sound friendly and direct. Write a reply under 40 words to the message below. Ask one question that moves us toward a visit. Never promise a price or a date.
+
+[paste the message]</p><p class="go"><button class="btn" type="button" data-copy="c2">Copy</button></p></div><div class="opt"><h3>AI prompt: follow up on a quote</h3><p class="copy" id="c3">I sent a customer a quote for [job] on [day] and have not heard back. Write a short, friendly text that asks if they have questions and offers a next step. No pressure and no discounts.</p><p class="go"><button class="btn" type="button" data-copy="c3">Copy</button></p></div></div><p style="margin-top:22px">Want more like this? <a href="https://www.facebook.com/groups/1577916047013189/" target="_blank" rel="noopener">Join our free Facebook group for contractors</a>.</p></div></section>
+<section class="tint" id="options"><div class="wrap"><h2>Pick how you want it done</h2><div class="opts"><div class="opt"><h3>Learn it with other contractors</h3><p>One hour, live. You build it on the call and hang up with it working.</p><p class="price">$49 a seat</p><p class="go"><a class="btn" href="#signup" data-pick="Group workshop">Join a workshop</a></p></div><div class="opt"><h3>One-on-one</h3><p>Your business, your numbers, your questions. You do the work, and we show you exactly how.</p><p class="price"><span class="todo">Price to be set</span></p><p class="go"><a class="btn" href="#signup" data-pick="One-on-one coaching">Ask about coaching</a></p></div><div class="opt"><h3>Just one thing</h3><p>Need a website and nothing else? Fine. We build it, hand it over, and you get back to work.</p><p class="price"><span class="todo">Price to be set</span></p><p class="go"><a class="btn" href="#signup" data-pick="One-off service">Tell us what you need</a></p></div><div class="opt"><h3>Build the whole thing for me</h3><p>We learn how you run jobs, build the system around it, and train your people. It starts with an onboarding call.</p><p class="price"><span class="todo">Price to be set</span></p><p class="go"><a class="btn" href="#signup" data-pick="Full build-out">Request an onboarding call</a></p></div></div><p style="margin-top:22px"><b>Straight talk on the full build:</b> it is a real investment of money and time. If you are still looking around, start with the free stuff or a workshop. When you are ready to move, request the call and we will come prepared.</p></div></section>
+<section id="workshop"><div class="wrap two"><div><h2>First workshop: never miss a lead again</h2><p class="lede">You're on a roof or under a sink and the phone rings. Miss it, and they may call the next name on the list. In one hour, we fix what happens next.</p><p>Live online. $49 a seat. We email you a private replay afterward, so you can run it back.</p><p style="margin-top:18px"><a class="btn" href="#signup" data-pick="Group workshop">Join a workshop</a></p></div><div><h3>You hang up with</h3><ul class="list"><li><b>A missed-call text</b> saved on your phone and ready to send</li><li><b>Three follow-up messages</b> for the leads who go quiet</li><li><b>An AI prompt</b> that drafts replies the way you talk</li><li><b>A simple lead list</b> so nobody gets forgotten</li></ul></div></div></section>
+<section class="tint" id="signup"><div class="wrap two">
+<div><h2>Let's get to work</h2><p class="lede">Tell us what you need. We'll email you the next step.</p><p><b>Joining a workshop?</b> Nothing is due now. We email you the date with a secure Square payment link, and your seat is saved once you pay.</p><p style="margin-top:14px">DRC Business Lab is run by Dedicated Resource Center, the family-owned company behind DRC Maintenance.</p><p style="margin-top:14px">Questions? Email <a href="mailto:claudia@drcmaintenance.com">claudia@drcmaintenance.com</a>.</p></div>
 <form id="wf" novalidate><div class="f">
+<div class="full"><label for="w8">I want to</label><select id="w8"><option value="Group workshop">Join a group workshop</option><option value="One-on-one coaching">Learn one-on-one</option><option value="One-off service">Get one thing done, such as a website</option><option value="Full build-out">Have it all built for me</option></select></div>
 <div><label for="w1">First name</label><input id="w1" autocomplete="given-name" maxlength="80" required></div>
 <div><label for="w2">Email</label><input id="w2" type="email" autocomplete="email" maxlength="160" required></div>
 <div><label for="w3">Business name (optional)</label><input id="w3" autocomplete="organization" maxlength="120"></div>
 <div><label for="w4">Trade</label><input id="w4" maxlength="80" required></div>
 <div class="full"><label for="w7">Phone (optional)</label><input id="w7" type="tel" autocomplete="tel" maxlength="40"></div>
-<div class="full"><label for="w5">What is hardest about keeping up with leads? (optional)</label><textarea id="w5" maxlength="1000"></textarea></div>
+<div class="full"><label for="w5">What do you need help with? (optional)</label><textarea id="w5" maxlength="1000"></textarea></div>
+<div class="full" id="ready" hidden><label><input type="checkbox" id="w9" style="width:auto;margin-right:8px">I understand this is an investment and I am ready to move forward.</label></div>
 <div hidden><label for="w6">Leave this empty</label><input id="w6" tabindex="-1" autocomplete="off"></div></div>
-<button class="btn" type="submit">Save my free seat</button><p id="msg" role="status"></p>
-<p style="margin-top:12px">By signing up you agree to get emails from DRC Business Lab about this workshop and future ones. You can ask us to stop at any time. See our <a href="/privacy">privacy policy</a>.</p></form>
+<button class="btn" type="submit">Send</button><p id="msg" role="status"></p>
+<p style="margin-top:12px">By sending this you agree to get emails from DRC Business Lab about your request and future workshops. You can ask us to stop at any time. See our <a href="/privacy">privacy policy</a>.</p></form>
 </div></section>
 </main>
 <footer><div class="wrap">

@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
 // What each choice on the page is told to expect next.
 const WANTS = {
-  'Group workshop': 'You are on the list for our first live workshop, <strong>Never miss a lead again</strong>. The first class is Saturday, January 16, 9:00 to 10:30 AM Central, live online. We will email you a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
+  'Group workshop': 'You are on the list for our first live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
   'Intermediate workshop': 'You are on the list for our <strong>Intermediate</strong> workshop. We will email you the date and the price when they are set, and nothing is due today.',
   'Advanced workshop': 'You are on the list for our <strong>Advanced</strong> workshop. We will email you the date and the price when they are set, and nothing is due today.',
   'One-on-one coaching': 'You asked about one-on-one coaching. We will email you with the details and times to talk.',
@@ -18,7 +18,7 @@ const WANTS = {
   'Full build-out': 'You asked for an onboarding call for a full build-out. We will email you with times to talk.',
 };
 // Where they came from. The page sends a short code; anything else counts as Website.
-const FROM = { group: 'Facebook group', facebook: 'Facebook', reel: 'Reel', google: 'Google', email: 'Email', banner: 'Website banner' };
+const FROM = { group: 'Facebook group', facebook: 'Facebook', reel: 'Reel', google: 'Google', email: 'Email' };
 const send = (env, body) => fetch('https://api.resend.com/emails', {
   method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
   body: JSON.stringify({ from: env.FROM_EMAIL, ...body }),

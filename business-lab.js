@@ -10,7 +10,6 @@
     let h = ''; try { h = new URL(document.referrer).hostname; } catch {}
     return /(^|\.)facebook\.com$/.test(h) ? 'facebook' : /(^|\.)google\./.test(h) ? 'google' : '';
   })();
-  let via = ''; // the page's own banner, when that is the button they pressed
   // People already in the group don't need the invitation.
   if (from === 'group') {
     $('fbh').textContent = 'Good to see someone from the community.';
@@ -23,7 +22,7 @@
   const sync = () => {
     const b = document.querySelector(`[data-pick="${pick.value}"]`);
     $('oh').textContent = b.textContent;
-    $('on').textContent = pick.value === 'Group workshop' ? 'Nothing is due today. We email you a payment link for the first class, and your seat is saved once you pay.' : /workshop$/.test(pick.value) ? 'Nothing is due today. We email you the date and the price when they are set.' : 'Tell us where you are. We email you the next step.';
+    $('on').textContent = pick.value === 'Group workshop' ? 'Nothing is due today. We email you the date with a payment link, and your seat is saved once you pay.' : /workshop$/.test(pick.value) ? 'Nothing is due today. We email you the date and the price when they are set.' : 'Tell us where you are. We email you the next step.';
     ready.hidden = pick.value !== 'Full build-out';
   };
   pick.addEventListener('change', sync);
@@ -31,18 +30,28 @@
     const p = e.target.closest('[data-pick]');
     const b = e.target.closest('.btn');
     if (b) { b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }
-    if (p) { via = p.dataset.from || ''; pick.value = p.dataset.pick; sync(); box.showModal(); }
+    if (p) { pick.value = p.dataset.pick; sync(); box.showModal(); }
     if (e.target === box || e.target.closest('.x')) box.close();
   });
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    if (!v('w1') || !v('w4') || !/^\S+@\S+\.\S+$/.test(v('w2'))) { msg.textContent = 'Please add your first name, your trade and a valid email.'; return; }
-    if (!ready.hidden && !$('w9').checked) { msg.textContent = 'Please tick the box to request an onboarding call.'; return; }
+    // Say what is wrong next to each box, then put the visitor on the first one.
+    const wrong = [];
+    const need = (id, ok, text) => {
+      const f = $(id); $('e' + id.slice(1)).textContent = ok ? '' : text;
+      if (ok) f.removeAttribute('aria-invalid'); else { f.setAttribute('aria-invalid', 'true'); wrong.push(f); }
+    };
+    need('w1', v('w1'), 'Please add your first name.');
+    need('w4', v('w4'), 'Please add your trade, like roofing or plumbing.');
+    need('w2', /^\S+@\S+\.\S+$/.test(v('w2')), 'Please add your email, like name@example.com.');
+    need('w9', ready.hidden || $('w9').checked, 'Please tick the box to request an onboarding call.');
+    msg.textContent = '';
+    if (wrong.length) { wrong[0].focus(); return; }
     send.disabled = true; label('Sending'); msg.textContent = '';
     try {
       const r = await fetch('/api/business-lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        firstName: v('w1'), email: v('w2'), company: v('w3'), want: pick.value, trade: v('w4'), phone: v('w7'), question: v('w5'), hp: v('w6'), consent: $('agree').textContent, from: via || from }) });
+        firstName: v('w1'), email: v('w2'), company: v('w3'), want: pick.value, trade: v('w4'), phone: v('w7'), question: v('w5'), hp: v('w6'), consent: $('agree').textContent, from }) });
       const j = await r.json();
       if (!r.ok || !j.success) throw new Error('not sent');
       form.className = 'done';

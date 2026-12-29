@@ -11,19 +11,19 @@ const GROUP = 'https://www.facebook.com/groups/1577916047013189/';
 const fb = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
 
 const SHOP = [
-  { want: 'Group workshop', tag: 'Live workshop', name: 'Never miss a lead again', price: '$49', per: 'a seat', btn: 'Get on the list', big: true,
+  { want: 'Group workshop', tag: 'Live workshop', name: 'Never miss a lead again', price: '$149', per: 'a seat', btn: 'Get on the list', big: true,
     blurb: 'You are on a roof. The phone rings. You miss it. In one hour, live, we fix what happens next, and you hang up with it working.',
     inc: ['A missed-call text, ready on your phone', 'Three follow-ups for the quotes that go quiet', 'An AI helper that drafts replies the way you talk', 'A private replay sent to your email'] },
-  { want: 'One-on-one coaching', tag: 'One-on-one', name: 'Build it with me', price: null, btn: 'Ask about coaching',
+  { want: 'One-on-one coaching', tag: 'One-on-one', name: 'Build it with me', price: 'Custom', per: 'pricing', btn: 'Ask about coaching',
     blurb: 'Your business on the screen, not an example. You do the work, we sit next to you and show you how.',
     inc: ['Private calls about your jobs and your tools', 'A next step to finish after each one'] },
-  { want: 'One-off service', tag: 'One-time project', name: 'Get a better website', price: null, btn: 'Start my project',
+  { want: 'One-off service', tag: 'One-time project', name: 'Get a better website', from: true, price: '$250', btn: 'Start my project',
     blurb: 'Need one thing done? We build it, hand it over, and you get back to work.',
     inc: ['Your real photos, services and towns', 'Built to turn a visitor into a call'] },
-  { want: 'Full build-out', tag: 'Done for you', name: 'The full build-out', price: null, btn: 'Request an onboarding call',
+  { want: 'Full build-out', tag: 'Done for you', name: 'The full build-out', from: true, price: '$5,000', per: 'for setup', btn: 'Request an onboarding call',
     blurb: 'We learn how you run jobs, build the whole system around it, and train your people to run it.',
-    inc: ['Leads, jobs, follow-ups and reminders in one place', 'Helpers on a schedule, with your rules'],
-    note: 'This one is a real investment of money and time. Book the call when you are ready to move.' },
+    inc: ['Leads, jobs, follow-ups and reminders in one place', 'Helpers on a schedule, with your rules', 'Want us to run it too? We can assign an AI operator to your team for the day to day'],
+    note: 'This is for owners who are done putting it off. It takes real money and real hours from you, and we show up the same way. Book the call when you are ready to move.' },
 ];
 
 // The 60-minute outline from the first-workshop document: minutes, length in minutes, what happens, what they keep.
@@ -47,25 +47,38 @@ const ADS = [
   ['Read it, cut it, feed it', 'Look past the likes. What did each lead cost, and which ones turned into jobs? Give an ad enough time to show you something, turn off the weak ones, and put the money behind what works. People get tired of seeing the same ad, so you go back to step 5.'],
 ];
 
-// Product pictures. Drawn, so nothing shows a real customer or a real job.
+// Product pictures: photos, plus our own website in a browser frame. No customer or job of theirs is shown.
+const pic = (f, w, h, alt, pos = '') => `<div class="art"><img src="/img/site/${f}.webp" width="${w}" height="${h}" alt="${alt}"${pos ? ` style="object-position:${pos}"` : ''}></div>`;
+// A text conversation that plays by itself and loops (business-lab.js). Finished as written here, so it
+// also reads right with reduced motion on or no script. The company, customer and address are made up.
+const say = (who, t) => `<p class="m ${who}"><span>${t}</span><i class="dots"><b></b><b></b><b></b></i></p>`;
+const PHONE = `<div class="art chat"><img src="/img/site/team.webp" width="900" height="600" alt=""><div class="phone" id="phone" role="img" aria-label="A text conversation. A call is missed. The customer writes: Fence is down. Can you come look? The AI assistant answers right away, asks for the address, and books a visit for tomorrow at 9 AM."><div aria-hidden="true">
+<p class="st"><b>2:14</b><svg viewBox="0 0 62 14" width="62" height="14"><path fill="currentColor" d="M0 9h3v5H0zm5-3h3v8H5zm5-3h3v11h-3zm5-3h3v14h-3z"/><rect x="33" y="1" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="35.5" y="3.5" width="16" height="7" rx="1.5" fill="currentColor"/><path fill="currentColor" d="M59.5 5h2v4h-2z"/></svg></p>
+<p class="who"><i>S</i><b>Sam</b></p>
+<div class="log"><p class="m miss"><span>Missed call, 2:13 PM</span></p>
+${say('in', 'Fence is down. Can you come look?')}
+${say('out', 'Of course we can! So sorry about your fence. What is the address?')}
+${say('in', '412 Oak Street.')}
+${say('out', 'Got it. We can be there tomorrow at 9:00 AM. We will text you on the way.')}
+<p class="m done"><span><b>Visit booked</b>Tomorrow, 9:00 AM</span></p></div></div></div>
+<button class="hold" id="hold" type="button" aria-label="Pause the conversation" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>`;
 const ART = {
-  'Group workshop': `<div class="art a1"><div class="phone"><small>Missed call</small><b>New customer</b><span class="bub">Sorry I missed you, I'm on a job. What do you need done?</span><span class="bub in">Fence is down. Can you come look?</span></div><div class="tick"><small>Live online</small><b>Never miss a lead again</b><span>60 minutes</span><i>Admit one</i></div></div>`,
-  'One-on-one coaching': `<div class="art a2"><svg viewBox="0 0 400 260" aria-hidden="true"><rect x="62" y="34" width="276" height="176" rx="12" fill="#17181a"/><rect x="74" y="46" width="252" height="152" rx="4" fill="#f3efe7"/><rect x="74" y="46" width="126" height="152" fill="#ff5a1f"/><circle cx="137" cy="112" r="25" fill="#f0c5a2"/><path d="M109 106a28 26 0 0 1 56 0l12 3v5h-68z" fill="#17181a"/><path d="M90 198c2-36 20-54 47-54s45 18 47 54z" fill="#12402a"/><circle cx="263" cy="112" r="25" fill="#c98d63"/><path d="M236 118c-6-44 60-46 54 0 6 18 4 30-4 34-2-20-4-34-8-46-10 8-26 10-36 8-2 16-2 28-4 38-8-6-6-22-2-34z" fill="#3a2418"/><path d="M216 198c2-36 20-54 47-54s45 18 47 54z" fill="#fff"/><path d="M36 210h328l-14 18H50z" fill="#c9c3b6"/></svg></div>`,
-  'One-off service': `<div class="art a3"><div class="win"><div class="bar"><i></i><i></i><i></i><span>yourcompany.com</span></div><div class="pic"><svg viewBox="0 0 220 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path fill="#9fc6dc" d="M0 0h220v120H0z"/><path fill="#dbe9ef" d="M0 86q60-30 120-8t100-10v52H0z"/><path fill="#f3efe7" d="M112 66h92v54h-92z"/><path fill="#17181a" d="m100 68 58-42 58 42z"/><path fill="#ff5a1f" d="M148 86h20v34h-20z"/><path fill="#12402a" d="M120 82h18v18h-18zm58 0h18v18h-18z"/></svg><b>Roofs done right.</b><em>Get a quote</em></div><div class="tiles"><i></i><i></i><i></i></div></div></div>`,
-  'Full build-out': `<div class="art a4"><div class="dash"><b>Today</b><p><i class="ok"></i>New lead answered <span>7:02</span></p><p><i class="ok"></i>Crew confirmed for 9:00 <span>7:15</span></p><p><i class="ok"></i>Quote follow-up sent <span>8:00</span></p><p><i class="hot"></i>Needs you: a price</p></div><div class="cal"><b>Fri</b><span>3 jobs to invoice</span></div></div>`,
+  'Group workshop': PHONE,
+  'One-on-one coaching': pic('../services/handyman', 1200, 800, 'Hands leveling a shelf with a drill ready').replace('.webp', '.jpg'),
+  'One-off service': `<div class="art web"><div class="win"><div class="bar"><i></i><i></i><i></i><span>drcmaintenance.com</span></div><img src="/img/site/lab-website.webp" width="1200" height="760" alt="The DRC Maintenance website, which we built ourselves"></div></div>`,
+  'Full build-out': pic('lab-crew', 896, 672, 'A crew on ladders and a work van outside a house'),
 };
 
-const G = '#12402a', K = '#17181a', B = '#f3efe7', O = '#ff5a1f';
-const ICON = {
-  chat: [G, `<path d="M26 34h108a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12H74l-26 24v-24H26a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z" fill="${B}"/><path d="M38 60h78M38 80h50" stroke="${G}" stroke-width="9" stroke-linecap="round"/><circle cx="130" cy="112" r="24" fill="${O}"/><path d="M119 112h22m-9-9 9 9-9 9" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`],
-  words: [O, `<rect x="22" y="22" width="84" height="52" rx="8" fill="${K}"/><rect x="58" y="60" width="84" height="46" rx="8" fill="${B}"/><rect x="30" y="94" width="74" height="42" rx="8" fill="${G}"/><g font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="25"><text x="38" y="57" fill="#fff">LLM</text><text x="71" y="92" fill="${K}">MCP</text><text x="46" y="124" fill="#fff">API</text></g>`],
-  file: [B, `<path d="M24 44h44l12 14h56v78H24z" fill="${G}"/><path d="M44 26h72v90H44z" fill="#fff" stroke="${K}" stroke-width="5"/><path d="M58 48h44M58 64h44M58 80h28" stroke="${K}" stroke-width="7" stroke-linecap="round"/><path d="M18 74h124l-12 64H30z" fill="${O}"/>`],
-  board: [K, `<rect x="16" y="26" width="128" height="108" rx="8" fill="${B}"/><path d="M16 50h128" stroke="${K}" stroke-width="5"/><rect x="26" y="60" width="32" height="26" rx="4" fill="${O}"/><rect x="26" y="92" width="32" height="18" rx="4" fill="${G}"/><rect x="64" y="60" width="32" height="18" rx="4" fill="${G}"/><rect x="102" y="60" width="32" height="18" rx="4" fill="${G}"/><rect x="102" y="84" width="32" height="18" rx="4" fill="${G}"/><rect x="102" y="108" width="32" height="18" rx="4" fill="${G}"/>`],
-  keys: [G, `<circle cx="58" cy="52" r="30" fill="none" stroke="${O}" stroke-width="13"/><path d="m79 73 52 52m-22-22 13-13m2 28 12-12" stroke="${O}" stroke-width="13" stroke-linecap="round"/><path d="M50 82 38 134m4-16 14 3" stroke="${B}" stroke-width="11" stroke-linecap="round"/>`],
-  clock: [B, `<circle cx="80" cy="84" r="52" fill="${K}"/><circle cx="80" cy="84" r="40" fill="#fff"/><path d="M80 58v27l18 12" stroke="${O}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 44 46 22M136 44l-22-22" stroke="${G}" stroke-width="14" stroke-linecap="round"/>`],
-  crew: [O, `<g fill="${K}"><circle cx="38" cy="78" r="15"/><path d="M12 134c0-24 10-36 26-36s26 12 26 36z"/><circle cx="122" cy="78" r="15"/><path d="M96 134c0-24 10-36 26-36s26 12 26 36z"/></g><circle cx="80" cy="62" r="19" fill="${B}"/><path d="M46 134c0-32 12-48 34-48s34 16 34 48z" fill="${B}"/><path d="M56 58a24 23 0 0 1 48 0h7v7H49v-7z" fill="${G}"/>`],
-  door: [K, `<path d="M14 72 80 20l66 52v66H14z" fill="${B}"/><rect x="58" y="76" width="44" height="62" fill="${O}"/><circle cx="92" cy="108" r="4.5" fill="${K}"/><rect x="26" y="80" width="22" height="22" fill="${G}"/><rect x="112" y="80" width="22" height="22" fill="${G}"/>`],
-};
+const G = '#12402a', K = '#16211b', B = '#edf1ea', O = '#f0a56b';
+// Chapter covers are set in type: every line is stretched to the same width, like a job-site sign.
+const ICON = Object.fromEntries(Object.entries({
+  chat: [G, B, 'STOP', 'JUST', 'ASKING'], words: [O, K, 'LLM', 'MCP', 'HUH?'], file: [B, G, 'GET IT', 'OUT OF', 'YOUR HEAD'], board: [K, O, 'ONE', 'LIST'],
+  keys: [G, O, 'LET', 'IT IN'], clock: [B, K, '6 AM.', 'DONE.'], crew: [O, G, 'MORE', 'HANDS'], door: [K, B, 'KNOCK', 'KNOCK'],
+}).map(([k, [bg, ink, ...lines]]) => {
+  const fs = lines.map(l => Math.min(lines.length > 2 ? 50 : 62, 176 / l.length)), tall = fs.reduce((a, f) => a + f * .7, 0) + 9 * (lines.length - 1);
+  let y = (160 - tall) / 2;
+  return [k, [bg, `<g fill="${ink}" font-family="Archivo,Arial,sans-serif" font-weight="850">${lines.map((l, i) => { y += fs[i] * .7 + (i ? 9 : 0); return `<text x="15" y="${y.toFixed(1)}" font-size="${fs[i].toFixed(1)}" textLength="130" lengthAdjust="spacingAndGlyphs">${l}</text>`; }).join('')}</g>`]];
+}));
 const cover = c => `<span class="cov" style="background:${ICON[c.cover][0]}"><svg viewBox="0 0 160 160" aria-hidden="true">${ICON[c.cover][1]}</svg></span>`;
 
 const head = (path, title, desc, extra = '') => `<!DOCTYPE html>
@@ -82,7 +95,7 @@ const head = (path, title, desc, extra = '') => `<!DOCTYPE html>
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/img/site/share.jpg">
+<meta property="og:image" content="${SITE}/img/site/lab-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/drc-logo.png">
 <link rel="stylesheet" href="/css/business-lab.css">
@@ -98,12 +111,12 @@ const foot = `<footer><div class="w"><div><b>DRC Business Lab</b><p>By Dedicated
 <div><p><a href="mailto:claudia@drcmaintenance.com">claudia@drcmaintenance.com</a><br><a href="tel:+19402408882">(940) 240-8882</a></p></div>
 <div><p><a href="${GROUP}" target="_blank" rel="noopener">Facebook community</a><br><a href="/privacy">Privacy policy</a><br><a href="/terms">Terms of service</a></p></div></div></footer>
 `;
-const price = p => p.price ? `<p class="price">${p.price} <small>${p.per}</small></p>` : DRAFT ? '<p class="price"><mark>Price to be set</mark></p>' : '<p class="price ask1">Ask for a quote</p>';
+const price = p => p.price ? `<p class="price">${p.from ? '<small class="fr">Starts at</small>' : ''}${p.price}${p.per ? ` <small>${p.per}</small>` : ''}</p>` : DRAFT ? '<p class="price"><mark>Price to be set</mark></p>' : '<p class="price ask1">Ask for a quote</p>';
 
 const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contractors', 'Workshops, coaching, websites and full system builds for contractors, plus a free library on how we built our own company with AI.')
 + `<main>
 <header class="hero"><div class="w">
-  <div class="say"><h1>Take work off your plate.</h1>
+  <div class="say"><h1 class="rise"><span><i>Take work</i></span> <span><i>off your plate.</i></span></h1>
   <p>Not more apps. Not more typing into your phone. Real systems for contractors, from a company that runs jobs every day and built its own.</p>
   <p class="acts"><a class="btn" href="#shop">Shop</a><a class="btn line" href="#library">Read the library free</a></p></div>
   <aside class="fb" id="community" aria-labelledby="fbh">
@@ -132,8 +145,8 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <p class="loop">That is one round. Good ads are this, over and over, while you still have jobs to run. You can learn it. Or keep your weekends, and let us do it.</p><button class="btn endb" type="button" data-pick="Ads">Have us handle my ads</button></div></div></section>
 
 <section class="scale" id="scale"><div class="w"><div><h2>Then we help you scale</h2><p>The workshop fixes one leak. When you are ready to grow, you pick how much of it you want to carry.</p>
-<ol><li><b>Learn it</b>Take the workshop, use the library, and run it yourself.</li><li><b>Build it</b>We set up your whole system and train your people to run it.</li><li><b>Hand it over</b>We run your back office, and you run the jobs.</li></ol></div>
-<div class="office"><p class="tag">Back office for contractors</p><h3>You do the work. We do everything around it.</h3><ul><li>New leads answered and followed up</li><li>Estimates and visits on the calendar</li><li>Finished jobs invoiced, not forgotten</li><li>Reviews asked for and your Google listing kept fresh</li><li>Outreach to property managers and businesses near you</li></ul><p>Your company, your name, your customers.</p><button class="btn" type="button" data-pick="Back office">Ask about back office</button></div></div></section>
+<ol><li><b>Learn it</b>Take the workshop, use the library, and run it yourself.</li><li><b>Build it</b>We set up your whole system and train your people to run it.</li><li><b>Hand it over</b>We assign an AI operator to your team to help run the day to day, and you run the jobs.</li></ol></div>
+<div class="office"><p class="tag">Back office for contractors</p><h3>You do the work. We do everything around it.</h3><p class="op">Your AI operator is assigned to your team and keeps the systems moving:</p><ul><li>New leads answered and followed up</li><li>Estimates and visits on the calendar</li><li>Finished jobs invoiced, not forgotten</li><li>Reviews asked for and your Google listing kept fresh</li><li>Outreach to property managers and businesses near you</li></ul><p>Your company, your name, your customers.</p><button class="btn" type="button" data-pick="Back office">Ask about back office</button></div></div></section>
 
 <section class="letter"><div class="w"><img src="/img/site/hero.webp" width="1000" height="435" alt="DRC Maintenance truck parked in front of an apartment community">
 <div><h2>We're not coders. We're business owners.</h2>
@@ -159,7 +172,7 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <div class="full"><label for="w5">Biggest headache right now (optional)</label><textarea id="w5" maxlength="1000"></textarea></div>
 <div class="full" id="ready" hidden><label class="chk"><input type="checkbox" id="w9"> I understand this is an investment and I am ready to move forward.</label></div>
 <div hidden><label for="w6">Leave this empty</label><input id="w6" tabindex="-1" autocomplete="off"></div></div>
-<p id="msg" role="status"></p><button class="btn" type="submit">Send</button>
+<p id="msg" role="status"></p><button class="btn" type="submit"><span>Send</span></button>
 <p class="fine">By sending this you agree to get emails from DRC Business Lab about your request and future workshops. You can ask us to stop at any time. See our <a href="/privacy">privacy policy</a>.</p></form></dialog>
 ` + foot + '<script src="/business-lab.js" defer></script>\n</body>\n</html>\n';
 writeFileSync('business-lab.html', store);

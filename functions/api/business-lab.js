@@ -1,4 +1,5 @@
 import { sendLabLeadToDashboard } from '../lib/dashboard.js';
+import { CONSENT, CONSENT_FORM } from '../lib/consent.js';
 
 // Requests from /business-lab. Puts each one on the Business Lab lead list in DRC Dash, emails
 // the office, then sends the contractor a confirmation. No payment is taken here.
@@ -35,8 +36,10 @@ export async function onRequestPost({ request, env }) {
 
   const want = WANTS[v('want')] ? v('want') : 'Group workshop';
   const source = Object.hasOwn(FROM, v('from', 20)) ? FROM[v('from', 20)] : 'Website';
-  const missed = await sendLabLeadToDashboard(env, { name, email, phone: one('phone', 40), business: one('company', 120), trade: one('trade', 80), headache: v('question', 1000), wants: want, source });
-  const rows = [['Wants', want], ['Came from', source], ['Lead list', missed ? `NOT added (${missed}). Please add this person by hand in Dash, Business Lab leads` : 'Added to Business Lab leads in Dash'], ['Name', name], ['Email', email], ['Phone', one('phone', 40)], ['Business', one('company', 120)], ['Trade', one('trade', 80)], ['Needs help with', v('question', 1000)]]
+  // Only count the agreement when the page really showed today's wording (an old open tab may not have).
+  const agreed = v('consent', 400) === CONSENT;
+  const missed = await sendLabLeadToDashboard(env, { name, email, phone: one('phone', 40), business: one('company', 120), trade: one('trade', 80), headache: v('question', 1000), wants: want, source, ...(agreed ? { consent: CONSENT, form: CONSENT_FORM } : {}) });
+  const rows = [['Wants', want], ['Came from', source], ['Lead list', missed ? `NOT added (${missed}). Please add this person by hand in Dash, Business Lab leads` : 'Added to Business Lab leads in Dash'], ['Name', name], ['Email', email], ['Phone', one('phone', 40)], ['Business', one('company', 120)], ['Trade', one('trade', 80)], ['Needs help with', v('question', 1000)], ['OK to send newsletters', agreed ? `Yes, on ${new Date().toLocaleString('en-US', { timeZone: 'America/Chicago', dateStyle: 'long', timeStyle: 'short' })} Central, ${CONSENT_FORM}. The words they saw: ${CONSENT}` : 'No. The page did not show them the wording, so do not add them']]
     .filter(([, x]) => x).map(([k, x]) => `<p><strong>${k}:</strong> ${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
   try {
     const r = await send(env, { to: env.TO_EMAIL, reply_to: email, subject: `DRC Business Lab: ${want}, ${name}`, html: `<h2>DRC Business Lab request</h2>${rows}` });

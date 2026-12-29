@@ -57,24 +57,30 @@ const STATE = { 'Dallas area': 'TX', 'Austin area': 'TX', 'San Antonio area': 'T
 // Never throws: a dashboard problem must not lose the application email.
 // Applicants go to the Home Services side of DRC Dash (/mcp-connector/<key>/hs),
 // which starts their Home Services onboarding (agreement, COI, background check).
+// Returns the line the office email shows about Dash, true to what happened.
 async function toDash(env, app, summary) {
-  const base = String(env.DRC_DASH_MCP_URL || '').replace(/\/+$/, '');
+  const missed = why => `NOT added to DRC Dash (${String(why).slice(0, 200)}). Please add this person by hand.`;
+  const base = String(env.DRC_DASH_MCP_URL || '').trim().replace(/\/+$/, '').replace(/\/hs$/, '');
   const url = env.DRC_DASH_HS_MCP_URL || (base ? base + '/hs' : '');
-  if (!url) return { skipped: true };
-  const call = (name, args) => fetch(url, { method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) }).then(r => r.json()).catch(() => ({}));
+  if (!url) return missed('dashboard address not set');
+  const call = async (name, args) => {
+    const r = await fetch(url, { method: 'POST', signal: AbortSignal.timeout(6000),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) });
+    const out = await r.json().catch(() => ({}));
+    if (!r.ok || !out.result || out.result.isError) throw new Error(`${r.status} ${out.error?.message || out.result?.content?.[0]?.text || 'no answer from Dash'}`);
+    return out.result;
+  };
   try {
     const found = await call('find_vendors', { query: app.email, limit: 1 });
-    const txt = JSON.stringify(found);
-    if (txt.toLowerCase().includes(app.email.toLowerCase())) return { existing: true };
-    const out = await call('add_vendor', { fields: {
+    if (JSON.stringify(found).toLowerCase().includes(app.email.toLowerCase())) return 'Already in DRC Dash, so nothing new was added.';
+    await call('add_vendor', { fields: {
       name: app.name, company: app.company || 'DRC Home Services applicant', email: app.email, phone: app.phone,
       trade: 'Home Services: ' + app.roles.map(r => ROLE_LABELS[r]).join(', '),
       state: app.state || STATE[app.metro] || '', coverageArea: [[app.city, app.state].filter(Boolean).join(', '), app.areas, app.metro].filter(Boolean).join('; '),
       onboardStatus: 'interested', divisions: ['home_services'], hsStatus: 'Applied', hsAppliedAt: new Date().toISOString().slice(0, 10), notes: summary } });
-    return { ok: !out.error };
-  } catch (e) { return { ok: false }; }
+    return 'Added to DRC Dash as interested.';
+  } catch (e) { return missed(e?.name === 'TimeoutError' ? 'Dash took too long' : /^\d{3} /.test(e?.message) ? e.message : 'could not reach Dash'); }
 }
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -109,6 +115,15 @@ export async function onRequestPost({ request, env }) {
   const passed = !tested || (percent >= PASS_PERCENT && !safetyMissed.length);
   const topics = [...new Set(wrong.map(x => x.topic))];
 
+  // Dash first, so the office email can say what really happened there.
+  const summary = [`${new Date().toLocaleDateString('en-US', { timeZone: 'America/Chicago' })}: applied on the Home Services application (drcmaintenance.com/cleaner-onboarding). Wants: ${roleText}.`,
+      tested ? `Cleaning test passed ${score}/${QUESTIONS.length}.` : '', app.years ? 'Experience: ' + app.years + '.' : '', app.insurance ? 'GL insurance: ' + app.insurance + '.' : '',
+      app.team ? 'Crew: ' + app.team + '.' : '', app.roles.includes('lights') ? `Lights: ladders ${app.ladders || '?'}, roof ${app.roof || '?'}, seasons ${app.seasons || '?'}, supplies ${app.lightSupply || '?'}.` : '',
+      app.carpetEq ? 'Carpet equipment: ' + app.carpetEq + '.' : '', app.washEq ? 'Washing equipment: ' + app.washEq + '.' : '', app.crewBg ? 'Crew background checks: ' + app.crewBg + '.' : '',
+      app.days ? 'Available: ' + app.days + '.' : '', app.source ? 'Ad source: ' + app.source + '.' : '', app.heard ? 'Heard via: ' + app.heard + '.' : '',
+      'Signed the professional agreement. Next: COI naming DRC + background check.'].filter(Boolean).join(' ');
+  const dash = passed ? await toDash(env, app, summary) : '';
+
   const tr = (k, val) => val ? `<tr><td style="padding:6px 14px 6px 0;color:#5F6862;font-size:13px;vertical-align:top;white-space:nowrap">${esc(k)}</td><td style="padding:6px 0;font-size:14px;color:#1A1F1C">${val}</td></tr>` : '';
   const wrongHtml = wrong.length ? wrong.map(x => `<li style="margin-bottom:6px">${x.safety ? '<b style="color:#A3352A">Safety:</b> ' : ''}${esc(x.q)}<br><span style="color:#5F6862">They chose: ${esc(x.a[Number(answers[x.id])] ?? 'no answer')}</span></li>`).join('') : '<li>None</li>';
   const html = `<div style="font-family:Arial,sans-serif;max-width:640px;margin:auto;color:#1A1F1C">
@@ -124,7 +139,7 @@ export async function onRequestPost({ request, env }) {
       tr('Signed agreement', `${esc(sig.name)} on ${new Date().toLocaleDateString('en-US', { timeZone: 'America/Chicago' })}`),
     ].join('')}</table>
     ${tested ? `<h3 style="font-size:14px;margin:20px 0 6px">Questions missed</h3><ul style="padding-left:18px;font-size:14px">${wrongHtml}</ul>` : ''}
-    <p style="font-size:13px;color:#5F6862">${passed ? 'Added to DRC Dash as interested. Next: COI naming DRC and the background check before assigning any job. DRC sets pay; never ask for their price.' : 'They were asked to review the guide and retake the test.'}</p></div>`;
+    <p style="font-size:13px;color:#5F6862">${passed ? `<b>${esc(dash)}</b> Next: COI naming DRC and the background check before assigning any job. DRC sets pay; never ask for their price.` : 'They were asked to review the guide and retake the test.'}</p></div>`;
 
   const send = body => fetch('https://api.resend.com/emails', { method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -132,13 +147,6 @@ export async function onRequestPost({ request, env }) {
     subject: `Home Services application${tested ? (passed ? ' PASSED' : ' not passed') : ''}: ${app.name}${app.city ? ', ' + [app.city, app.state || app.metro].filter(Boolean).join(' ') : ''} (${roleText}${tested ? ', ' + percent + '%' : ''})`, html });
   if (!r.ok) return json({ error: 'We could not send your application. Please try again in a minute.' }, 502);
   if (passed) {
-    const summary = [`${new Date().toLocaleDateString('en-US', { timeZone: 'America/Chicago' })}: applied on the Home Services application (drcmaintenance.com/cleaner-onboarding). Wants: ${roleText}.`,
-      tested ? `Cleaning test passed ${score}/${QUESTIONS.length}.` : '', app.years ? 'Experience: ' + app.years + '.' : '', app.insurance ? 'GL insurance: ' + app.insurance + '.' : '',
-      app.team ? 'Crew: ' + app.team + '.' : '', app.roles.includes('lights') ? `Lights: ladders ${app.ladders || '?'}, roof ${app.roof || '?'}, seasons ${app.seasons || '?'}, supplies ${app.lightSupply || '?'}.` : '',
-      app.carpetEq ? 'Carpet equipment: ' + app.carpetEq + '.' : '', app.washEq ? 'Washing equipment: ' + app.washEq + '.' : '', app.crewBg ? 'Crew background checks: ' + app.crewBg + '.' : '',
-      app.days ? 'Available: ' + app.days + '.' : '', app.source ? 'Ad source: ' + app.source + '.' : '', app.heard ? 'Heard via: ' + app.heard + '.' : '',
-      'Signed the professional agreement. Next: COI naming DRC + background check.'].filter(Boolean).join(' ');
-    await toDash(env, app, summary);
     await send({ from: env.FROM_EMAIL, to: app.email, subject: 'DRC Home Services: application received',
       html: `<div style="font-family:Arial,sans-serif;max-width:560px;color:#1A1F1C"><p>Hello ${esc(app.name.split(' ')[0])},</p><p>Thank you for applying with DRC Home Services${tested ? ' and passing the onboarding test' : ''}. Our team will reach out soon about your insurance and background check, which are required before your first job.</p><p>Please keep the onboarding guide handy: drcmaintenance.com/cleaner-onboarding</p><p>DRC Home Services</p></div>` }).catch(() => {});
   }

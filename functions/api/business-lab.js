@@ -8,8 +8,8 @@ const json = (b, status = 200) => new Response(JSON.stringify(b), { status, head
 // What each choice on the page is told to expect next.
 const WANTS = {
   'Group workshop': 'You are on the list for our first live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
-  'Intermediate workshop': 'You are on the list for our <strong>Intermediate</strong> workshop. It runs once 10 seats fill. We will email you the date and the price when they are set, and nothing is due today.',
-  'Advanced workshop': 'You are on the list for our <strong>Advanced</strong> workshop. It runs once 5 seats fill. We will email you the date and the price when they are set, and nothing is due today.',
+  'Intermediate workshop': 'You are on the list for our <strong>Intermediate</strong> workshop. We will email you the date and the price when they are set, and nothing is due today.',
+  'Advanced workshop': 'You are on the list for our <strong>Advanced</strong> workshop. We will email you the date and the price when they are set, and nothing is due today.',
   'One-on-one coaching': 'You asked about one-on-one coaching. We will email you with the details and times to talk.',
   'One-off service': 'You asked us to take care of one project for you. We will email you with a few questions so we understand what you need.',
   'Ads': 'You asked about having us handle your ads. We will email you with times to talk.',

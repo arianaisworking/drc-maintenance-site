@@ -28,11 +28,11 @@ const SHOP = [
     note: 'This is for owners who are done putting it off. It takes real money and real hours from you, and we show up the same way. Book the call when you are ready to move.' },
 ];
 
-// Three workshop levels: name, the promise, what we do, price (null until Ariana sets one), what the button picks, when it runs.
+// Three workshop levels: name, the promise, what we do, price (null until Ariana sets one), what the button picks, a line about the class.
 const LEVELS = [
   ['Beginner', 'Get AI working for you', ['Meet the tools, in plain English', 'Write down how your business runs', 'Ask for what you want and get it', 'Make AI sound like you, not like a robot'], '$149', 'Group workshop', 'Every seat welcome, first-timers too.'],
-  ['Intermediate', 'Own your system', ['Build a CRM that belongs to you', 'Get every lead and follow-up into it', 'Connect your website, email, phone and calendar', 'Know which parts you still do by hand'], null, 'Intermediate workshop', 'Runs when 10 seats fill. Get on the list and we send you the date.'],
-  ['Advanced', 'Stop being the one it waits on', ['Load in your business history', 'Build your own MCP and bots', 'Put Claude, ChatGPT and Muse to work together', 'Set what clients, vendors and your team can see', 'Get an assistant that makes decisions inside your rules'], null, 'Advanced workshop', 'Runs when 5 seats fill. Get on the list and we send you the date.'],
+  ['Intermediate', 'Own your system', ['Build a CRM that belongs to you', 'Get every lead and follow-up into it', 'Connect your website, email, phone and calendar', 'Know which parts you still do by hand'], null, 'Intermediate workshop', 'Small, hands-on class. Your date is your date, whoever else shows up.'],
+  ['Advanced', 'Stop being the one it waits on', ['Load in your business history', 'Build your own MCP and bots', 'Put Claude, ChatGPT and Muse to work together', 'Set what clients, vendors and your team can see', 'Get an assistant that makes decisions inside your rules'], null, 'Advanced workshop', 'Small, hands-on class. Your date is your date, whoever else shows up.'],
 ];
 
 // The ads roadmap. True steps, in order, without our own setup. The last line of some steps

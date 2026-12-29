@@ -11,7 +11,7 @@ const GROUP = 'https://www.facebook.com/groups/1577916047013189/';
 const fb = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
 
 const SHOP = [
-  { want: 'Group workshop', tag: 'Live workshop, beginners welcome', name: 'Never miss a lead again', price: '$149', per: 'a seat', btn: 'Get on the list', big: true,
+  { want: 'Group workshop', tag: 'Live workshop, beginners welcome', name: 'Never miss a lead again', price: '$149', per: 'a seat', btn: 'Join the waiting list', big: true,
     blurb: 'You are on a roof and a new customer calls. Daniel, our AI receptionist, takes the call. Dave, our AI assistant, texts them back, and the visit gets booked. In 90 minutes, live, you start building that for your own business.',
     inc: ['How your business runs, written down so AI can follow it', 'An AI helper that writes back the way you talk', 'Three follow-ups for the quotes that go quiet', 'A private replay sent to your email'] },
   { want: 'One-on-one coaching', tag: 'One-on-one', name: 'Build it with me', price: 'Custom', per: 'pricing', btn: 'Ask about coaching',
@@ -30,9 +30,9 @@ const SHOP = [
 
 // Three workshop levels: name, the promise, what we do, price (null until Ariana sets one), what the button picks, a line about the class.
 const LEVELS = [
-  ['Beginner', 'Get AI working for you', ['Meet the tools, in plain English', 'Write down how your business runs', 'Ask for what you want and get it', 'Make AI sound like you, not like a robot'], '$149', 'Group workshop', 'Every seat welcome, first-timers too.'],
-  ['Intermediate', 'Own your system', ['Build a CRM that belongs to you', 'Get every lead and follow-up into it', 'Connect your website, email, phone and calendar', 'Know which parts you still do by hand'], null, 'Intermediate workshop', 'Small, hands-on class. Your date is your date, whoever else shows up.'],
-  ['Advanced', 'Stop being the one it waits on', ['Load in your business history', 'Build your own MCP and bots', 'Put Claude, ChatGPT and Muse to work together', 'Set what clients, vendors and your team can see', 'Get an assistant that makes decisions inside your rules'], null, 'Advanced workshop', 'Small, hands-on class. Your date is your date, whoever else shows up.'],
+  ['Beginner', 'Get AI working for you', ['Meet the tools, in plain English', 'Write down how your business runs', 'Ask for what you want and get it', 'Make AI sound like you, not like a robot'], '$149', 'Group workshop', 'Up to 10 seats. Join the waiting list.'],
+  ['Intermediate', 'Own your system', ['Build a CRM that belongs to you', 'Get every lead and follow-up into it', 'Connect your website, email, phone and calendar', 'Know which parts you still do by hand'], null, 'Intermediate workshop', 'Up to 10 seats. Join the waiting list.'],
+  ['Advanced', 'Stop being the one it waits on', ['Load in your business history', 'Build your own MCP and bots', 'Put Claude, ChatGPT and Muse to work together', 'Set what clients, vendors and your team can see', 'Get an assistant that makes decisions inside your rules'], null, 'Advanced workshop', 'Up to 10 seats. Join the waiting list.'],
 ];
 
 // The ads roadmap. True steps, in order, without our own setup. The last line of some steps
@@ -134,7 +134,7 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <div class="shop">${SHOP.map(p => `${p.want === 'One-on-one coaching' ? COST : ''}<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
 
 <section class="run" id="workshop"><div class="w"><div class="top"><h2>Join our workshops</h2><div><p>See what AI can do for your business while the other contractors in town are still figuring it out.</p><p class="how">90 minutes. Live online. Hands-on. Beginners welcome.</p></div></div>
-<ol class="levels">${LEVELS.map(([n, t, does, cost, want, runs]) => `<li><div><h3>${n}</h3><p>${t}</p></div><ul>${does.map(x => `<li>${x}</li>`).join('')}</ul><div class="go">${cost ? `<p class="price">${cost} <small>a seat</small></p>` : ''}<button class="btn" type="button" data-pick="${want}">Get on the list</button><p class="seats">${runs}</p></div></li>`).join('')}</ol>
+<ol class="levels">${LEVELS.map(([n, t, does, cost, want, runs]) => `<li><div><h3>${n}</h3><p>${t}</p></div><ul>${does.map(x => `<li>${x}</li>`).join('')}</ul><div class="go">${cost ? `<p class="price">${cost} <small>a seat</small></p>` : ''}<button class="btn" type="button" data-pick="${want}">Join the waiting list</button><p class="seats">${runs}</p></div></li>`).join('')}</ol>
 <div class="bring"><h3>Before you come</h3><ul><li><b>Have an AI subscription.</b> We like Claude best for business. ChatGPT is great for visuals and for checking work. Muse is great for social media and personal tasks.</li><li><b>Know how your business runs.</b> How a job comes in, how it gets done, how you get paid. That matters more than any tool.</li></ul></div></div></section>
 
 <section class="lib" id="library"><div class="w"><div class="top"><h2>The Library of Resources</h2><p>How we built DRC with AI, chapter by chapter, starting from the chat box. It is free. Most people will read it and do nothing. Be the one who does something.</p></div>
@@ -159,13 +159,13 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <p class="sig">Ariana<small>President of Business Operations, DRC</small></p></div></div></section>
 
 <section class="ask"><div class="w"><h2>Before you buy</h2><div class="qa">
-<div><h3>When is the workshop, and do I pay today?</h3><p>Nothing is due today. Get on the list, and when the first date is set we email it to you with a secure Square payment link. The seat is yours once you pay.</p></div>
+<div><h3>When is the workshop, and do I pay today?</h3><p>Nothing is due today. Join the waiting list, and when the first date is set we email it to you with a secure Square payment link. The seat is yours once you pay.</p></div>
 <div><h3>What if I can't make it live?</h3><p>Everyone who pays gets a private replay by email. Watch it when you're off the clock.</p></div>
 <div><h3>I'm bad with computers. Is this for me?</h3><p>If you can send a text, you can start. We talk in jobsite English.</p></div>
 <div><h3>Can I just do this myself?</h3><p>Yes, and we want you to. That is why the library is free. When you would rather have it done, we're here.</p></div></div></div></section>
 </main>
 <dialog id="order" aria-labelledby="oh"><form id="wf" novalidate><button class="x" type="button" aria-label="Close">&times;</button>
-<h2 id="oh">Get on the list</h2><p id="on"></p><div class="f">
+<h2 id="oh">Join the waiting list</h2><p id="on"></p><div class="f">
 <div class="full"><label for="w8">I want</label><select id="w8">${SHOP.map(p => `<option value="${p.want}">${p.tag}: ${p.name}</option>`).join('')}<option value="Intermediate workshop">Live workshop: Intermediate</option><option value="Advanced workshop">Live workshop: Advanced</option><option value="Back office">Back office: run it for me</option><option value="Ads">Ads: run them for me</option></select></div>
 <div><label for="w1">First name</label><input id="w1" autocomplete="given-name" maxlength="80" required></div>
 <div><label for="w4">Trade</label><input id="w4" maxlength="80" required></div>

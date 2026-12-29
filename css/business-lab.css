@@ -13,7 +13,6 @@ h1{font-size:clamp(42px,5.7vw,76px)}h2{font-size:clamp(31px,4.2vw,54px)}h3{font-
 .btn.blue{background:#0866ff;color:#fff}.btn.blue:hover{background:#0053d9}
 :focus-visible{outline:3px solid #0866ff;outline-offset:3px}.hero :focus-visible,footer :focus-visible{outline-color:#fff}
 .office :focus-visible,.home :focus-visible{outline-color:var(--k)}main:focus{outline:none}
-.skip{position:absolute;left:16px;top:-80px;z-index:9;padding:14px 22px;border-radius:0 0 12px 12px;background:var(--k);color:#fff;font-weight:700}.skip:focus{top:0;outline-color:#fff;outline-offset:-6px}
 mark{background:#ffe08a;color:var(--k);padding:3px 9px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 nav .w{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;min-height:66px;gap:0 14px}

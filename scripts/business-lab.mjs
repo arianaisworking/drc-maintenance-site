@@ -11,6 +11,9 @@ const SITE = 'https://drcmaintenance.com';
 const GROUP = 'https://www.facebook.com/groups/1577916047013189/';
 const fb = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
 
+// The first Beginner class. Ariana set it Dec 29. Change it here and it changes everywhere on the page.
+const CLASS = { day: 'Saturday, January 16', time: '9:00 to 10:30 AM Central' };
+
 const SHOP = [
   { want: 'Group workshop', tag: 'Live workshop, beginners welcome', name: 'Never miss a lead again', price: '$149', per: 'a seat', btn: 'Join the waiting list', big: true,
     blurb: 'You are on a roof and a new customer calls. Daniel, our AI receptionist, takes the call. Dave, our AI assistant, texts them back, and the visit gets booked. In 90 minutes, live, you start building that for your own business.',
@@ -79,9 +82,9 @@ const ICON = Object.fromEntries(Object.entries({
   chat: [G, B, 'STOP', 'JUST', 'ASKING'], words: [O, K, 'LLM', 'MCP', 'HUH?'], file: [B, G, 'GET IT', 'OUT OF', 'YOUR HEAD'], board: [K, O, 'ONE', 'LIST'],
   keys: [G, O, 'LET', 'IT IN'], clock: [B, K, '6 AM.', 'DONE.'], crew: [O, G, 'MORE', 'HANDS'], door: [K, B, 'KNOCK', 'KNOCK'],
 }).map(([k, [bg, ink, ...lines]]) => {
-  const fs = lines.map(l => Math.min(lines.length > 2 ? 50 : 62, 176 / l.length)), tall = fs.reduce((a, f) => a + f * .7, 0) + 9 * (lines.length - 1);
+  const fs = lines.map(l => Math.min(lines.length > 2 ? 55 : 80, 270 / l.length)), tall = fs.reduce((a, f) => a + f * .7, 0) + 9 * (lines.length - 1);
   let y = (160 - tall) / 2;
-  return [k, [bg, `<g fill="${ink}" font-family="Archivo,Arial,sans-serif" font-weight="850">${lines.map((l, i) => { y += fs[i] * .7 + (i ? 9 : 0); return `<text x="15" y="${y.toFixed(1)}" font-size="${fs[i].toFixed(1)}" textLength="130" lengthAdjust="spacingAndGlyphs">${l}</text>`; }).join('')}</g>`]];
+  return [k, [bg, `<g fill="${ink}" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800">${lines.map((l, i) => { y += fs[i] * .7 + (i ? 9 : 0); return `<text x="15" y="${y.toFixed(1)}" font-size="${fs[i].toFixed(1)}" textLength="130" lengthAdjust="spacingAndGlyphs">${l}</text>`; }).join('')}</g>`]];
 }));
 const cover = c => `<span class="cov" style="background:${ICON[c.cover][0]}"><svg viewBox="0 0 160 160" aria-hidden="true">${ICON[c.cover][1]}</svg></span>`;
 
@@ -133,10 +136,14 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 </div></header>
 
 <section id="shop"><div class="w"><div class="top"><h2>Pick your speed</h2><p>Learn it in a group. Learn it one-on-one. Or hand it to us.</p></div>
-<div class="shop">${SHOP.map(p => `${p.want === 'One-on-one coaching' ? COST : ''}<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}" aria-haspopup="dialog" aria-label="${p.btn}: ${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
+<div class="shop">${SHOP.map(p => `${p.want === 'One-on-one coaching' ? COST : ''}<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}${p.big ? `<p class="date">First class: ${CLASS.day}<small>${CLASS.time}, live online</small></p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}" aria-haspopup="dialog" aria-label="${p.btn}: ${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
+
+<section class="home" aria-labelledby="hh"><div class="w"><img src="/img/site/lab-dinner.webp" width="1324" height="534" loading="lazy" alt="A contractor laughing with family over dinner in the backyard">
+<div><h2 id="hh">Learn AI.<br>Be home for dinner.</h2><p>Three live workshops that take the calls, texts and paperwork off your plate, so your nights and weekends are yours again.</p><button class="btn" type="button" data-pick="Group workshop" data-from="banner" aria-haspopup="dialog">Join the waiting list</button></div></div></section>
 
 <section class="run" id="workshop"><div class="w"><div class="top"><h2>Join our workshops</h2><div><p>See what AI can do for your business while the other contractors in town are still figuring it out.</p><p class="how">90 minutes. Live online. Hands-on. Beginners welcome.</p></div></div>
-<ol class="levels">${LEVELS.map(([n, t, does, cost, want, runs]) => `<li><div><h3>${n}</h3><p>${t}</p></div><ul>${does.map(x => `<li>${x}</li>`).join('')}</ul><div class="go">${cost ? `<p class="price">${cost} <small>a seat</small></p>` : ''}<button class="btn" type="button" data-pick="${want}" aria-haspopup="dialog" aria-label="Join the waiting list: ${n} workshop">Join the waiting list</button><p class="seats">${runs}</p></div></li>`).join('')}</ol>
+<div class="hint"><p>Swipe to see all three</p><button type="button" id="prev" aria-label="Previous workshop level"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next" aria-label="Next workshop level"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<ol class="levels" id="levels" aria-label="Workshop levels">${LEVELS.map(([n, t, does, cost, want, runs]) => `<li><div><h3>${n}</h3><p>${t}</p></div><ul>${does.map(x => `<li>${x}</li>`).join('')}</ul><div class="go">${n === 'Beginner' ? `<p class="date">${CLASS.day}<small>${CLASS.time}</small></p>` : ''}${cost ? `<p class="price">${cost} <small>a seat</small></p>` : ''}<button class="btn" type="button" data-pick="${want}" aria-haspopup="dialog" aria-label="Join the waiting list: ${n} workshop">Join the waiting list</button><p class="seats">${runs}</p></div></li>`).join('')}</ol>
 <div class="bring"><h3>Before you come</h3><ul><li><b>Have an AI subscription.</b> We like Claude best for business. ChatGPT is great for visuals and for checking work. Muse is great for social media and personal tasks.</li><li><b>Know how your business runs.</b> How a job comes in, how it gets done, how you get paid. That matters more than any tool.</li></ul></div></div></section>
 
 <section class="lib" id="library"><div class="w"><div class="top"><h2>The Library of Resources</h2><p>How we built DRC with AI, chapter by chapter, starting from the chat box. It is free. Most people will read it and do nothing. Be the one who does something.</p></div>
@@ -161,7 +168,7 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <p class="sig">Ariana<small>President of Business Operations, DRC</small></p></div></div></section>
 
 <section class="ask"><div class="w"><h2>Before you buy</h2><div class="qa">
-<div><h3>When is the workshop, and do I pay today?</h3><p>Nothing is due today. Join the waiting list, and when the first date is set we email it to you with a secure Square payment link. The seat is yours once you pay.</p></div>
+<div><h3>When is the workshop, and do I pay today?</h3><p>The first Beginner class is ${CLASS.day}, ${CLASS.time}. Nothing is due today. Join the waiting list, and we email you a secure Square payment link. The seat is yours once you pay.</p></div>
 <div><h3>What if I can't make it live?</h3><p>Everyone who pays gets a private replay by email. Watch it when you're off the clock.</p></div>
 <div><h3>I'm bad with computers. Is this for me?</h3><p>If you can send a text, you can start. We talk in jobsite English.</p></div>
 <div><h3>Can I just do this myself?</h3><p>Yes, and we want you to. That is why the library is free. When you would rather have it done, we're here.</p></div></div></div></section>

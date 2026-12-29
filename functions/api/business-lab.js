@@ -7,7 +7,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
 // What each choice on the page is told to expect next.
 const WANTS = {
-  'Group workshop': 'Your spot on the list is saved for our next live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure payment link. Your seat is saved once you pay, and nothing is due today.',
+  'Group workshop': 'Your spot on the list is saved for our next live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
   'One-on-one coaching': 'You asked about one-on-one coaching. We will email you with the details and times to talk.',
   'One-off service': 'You asked us to take care of one project for you. We will email you with a few questions so we understand what you need.',
   'Full build-out': 'You asked for an onboarding call for a full build-out. We will email you with times to talk.',
@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env }) {
       html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#0E2240;max-width:560px">
         <p>Hi ${esc(name)},</p>
         <p>Thank you for reaching out. ${WANTS[want]}</p>
-        <p>While you wait, come say hello and get free tips in our <a href="https://www.facebook.com/groups/1577916047013189/">free Facebook group for contractors</a>.</p>
+        <p>While you wait, come join our <a href="https://www.facebook.com/groups/1577916047013189/">Facebook community</a> for free tips and weekly conversations, or start <a href="https://drcmaintenance.com/business-lab#library">the library</a>.</p>
         <p>Warmly,<br>Claudia<br>DRC Business Lab, by Dedicated Resource Center</p>
         <p style="font-size:13px;color:#5b6575">Don't want emails like this? Reply and tell us, and we will take you off the list.</p></div>` });
   } catch {}

@@ -166,7 +166,7 @@ section{padding:56px 0}
 .lead h2{font-size:24px;margin-bottom:6px}.lead .hint{color:var(--muted);font-size:14.5px;margin-bottom:18px}
 .f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f .full{grid-column:1/-1}
 label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
-input,textarea,select{width:100%;font:16px 'Figtree',sans-serif;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input,textarea,select{width:100%;font:16px 'Figtree',sans-serif;padding:12px 13px;border:1.5px solid #918b80;border-radius:12px;background:var(--bg);color:var(--ink)}
 textarea{min-height:90px;resize:vertical}
 .lead .btn{width:100%;margin-top:14px}
 .err{color:var(--err);font-size:14px;margin-top:8px}
@@ -188,6 +188,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <li><a href="#lead" class="btn">Get started</a></li>
   </ul>
 </div></nav>
+<main>
 
 <header class="hero"><div class="wrap">
   <div>
@@ -231,6 +232,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   <div class="more">${others.map(o => `<a href="/services/${o.slug}"><img src="/img/services/${o.img}.jpg" alt="" loading="lazy"><span>${esc(o.name)}</span></a>`).join('')}</div>
 </div></section>
 
+</main>
 <footer><div class="wrap"><span>© 2026 Dedicated Resource Center LLC</span><span><a href="/home-services">DRC Home Services</a> · <a href="/">DRC Maintenance</a> · <a href="/privacy.html">Privacy</a></span></div></footer>
 
 <script>
@@ -248,7 +250,7 @@ $('#lf').addEventListener('submit', async e => {
     r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ firstName, lastName: rest.join(' '), email: v('e'), phone: v('p'), propertyType: 'Private home (${esc(x.name)} page)', service: ${JSON.stringify(x.svc)}, message: v('m') + '\\n\\nZIP: ' + v('z') + '\\nPage: ' + location.href + '\\n\\nPlease call the client.' }) });`
       : `r = await fetch('/api/cleaning-chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service: ${JSON.stringify(x.svc)}, size: v('sz'), location: 'ZIP ' + v('z'), notes: v('m'), name: v('n'), email: v('e'), phone: v('p'), page: location.href }) });`}
     if (!r.ok) throw 0;
-    $('#lf').style.display = 'none'; $('#ok').style.display = 'block';
+    $('#lf').style.display = 'none'; $('#ok').style.display = 'block'; $('#ok').tabIndex = -1; $('#ok').focus();
   } catch { er.textContent = 'Something went wrong. Please try again.'; btn.disabled = false; btn.textContent = 'Send my request'; }
 });
 </script>

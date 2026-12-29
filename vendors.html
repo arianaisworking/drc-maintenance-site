@@ -15,7 +15,7 @@
   --n:#0E2240;--nm:#173357;
   --cream:#F2ECDC;
   --w:#ffffff;--off:#FAF7EF;
-  --gray:#637085;--border:#e3e0d2;--text:#1a1a14;
+  --gray:#566277;--border:#e3e0d2;--text:#1a1a14;
 }
 html{scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--cream);overflow-x:hidden}
@@ -140,7 +140,7 @@ h2.st{font-family:'Oswald',system-ui,sans-serif;font-size:clamp(34px,5.5vw,52px)
 .coi-box li>span{flex:1;min-width:0}
 .coi-box li::before{content:'▪';color:var(--gl);flex-shrink:0}
 .coi-box li strong{color:var(--cream);font-weight:700}
-.coi-box .coi-note{font-size:12px;color:rgba(242,236,220,.42);line-height:1.6;margin-top:18px;padding-top:16px;border-top:1px solid rgba(242,236,220,.12)}
+.coi-box .coi-note{font-size:12px;color:rgba(242,236,220,.66);line-height:1.6;margin-top:18px;padding-top:16px;border-top:1px solid rgba(242,236,220,.12)}
 
 /* STEPS */
 .steps{background:var(--off);padding:90px 48px}
@@ -162,8 +162,8 @@ h2.st{font-family:'Oswald',system-ui,sans-serif;font-size:clamp(34px,5.5vw,52px)
 .fl{display:block;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--n);margin-bottom:6px}
 .fl span{color:var(--g)}
 .fl .opt{color:var(--gray);font-weight:600;letter-spacing:.06em;text-transform:none}
-.fi{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:6px;font-family:inherit;font-size:14px;color:var(--text);background:var(--w);outline:none;appearance:none;transition:border-color .2s,box-shadow .2s}
-.fi:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(46,107,62,.1)}
+.fi{width:100%;padding:13px 16px;border:1.5px solid #8b8d84;border-radius:6px;font-family:inherit;font-size:14px;color:var(--text);background:var(--w);outline:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+.fi:focus{border-color:var(--g);box-shadow:0 0 0 2px var(--g)}
 textarea.fi{min-height:108px;resize:vertical}
 .fhint{font-size:11.5px;color:var(--gray);line-height:1.6;margin-top:7px}
 .fsub{width:100%;padding:15px;background:var(--g);color:var(--cream);border:none;border-radius:6px;font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .15s;margin-top:4px}
@@ -317,14 +317,14 @@ textarea.fi{min-height:108px;resize:vertical}
 footer{background:var(--n);padding:56px 48px 28px}
 .fg{display:grid;grid-template-columns:1fr;gap:36px;margin-bottom:44px}
 .foot-logo img{height:58px;width:auto}
-.fb p{font-size:13px;color:rgba(242,236,220,.4);line-height:1.7;max-width:260px;margin-top:14px}
-.fc h5{font-family:'Oswald',system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,220,.3);margin-bottom:14px}
+.fb p{font-size:13px;color:rgba(242,236,220,.66);line-height:1.7;max-width:260px;margin-top:14px}
+.fc h5{font-family:'Oswald',system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,236,220,.66);margin-bottom:14px}
 .fc ul{list-style:none;display:flex;flex-direction:column;gap:9px}
 .fc a{display:inline-block;padding:3px 0}
-.fc a{font-size:13px;color:rgba(242,236,220,.5);text-decoration:none;transition:color .2s}
+.fc a{font-size:13px;color:rgba(242,236,220,.66);text-decoration:none;transition:color .2s}
 .fc a:hover{color:var(--gl)}
-.fbot{border-top:1px solid rgba(242,236,220,.08);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:rgba(242,236,220,.3);letter-spacing:.04em}
-.fbot a{color:rgba(242,236,220,.3);text-decoration:none;display:inline-block;padding:5px 2px}
+.fbot{border-top:1px solid rgba(242,236,220,.08);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11px;color:rgba(242,236,220,.66);letter-spacing:.04em}
+.fbot a{color:rgba(242,236,220,.66);text-decoration:none;display:inline-block;padding:5px 2px}
 .fbot a:hover{color:var(--gl)}
 
 /* REVEAL */
@@ -461,10 +461,13 @@ footer{background:var(--n);padding:56px 48px 28px}
 .mt li::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gl);margin-right:10px;vertical-align:middle}
 .mt-btn{align-self:center;width:auto!important;background:var(--g);color:#fff;padding:16px 30px;border-radius:6px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .2s}
 .mt-btn:hover{background:var(--gl)}
-@media(max-width:900px){.split{grid-template-columns:1fr;margin-top:72px}.split .half{padding:56px 24px}.hs-logo,.mt-logo{height:130px;margin-bottom:28px}.hs h1,.mt h2{min-height:0}}
+@media(max-width:900px){.split .half{min-width:0}.split .half>*{min-width:0}.hs-logo,.mt-logo{max-width:100%!important}.split{grid-template-columns:minmax(0,1fr);margin-top:72px}.split .half{padding:56px 24px}.hs-logo,.mt-logo{height:130px;margin-bottom:28px}.hs h1,.mt h2{min-height:0}}
 .split .split-why{font-size:15px;margin:auto auto 28px;padding-top:8px;opacity:.92;min-height:3.5em}
 .split .hs-btn,.split .mt-btn{min-width:280px;height:52px;padding:0 30px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .split-note{max-width:900px;margin:22px auto 0;padding:0 24px;text-align:center;font-size:16px;color:#3d4a5c}
+:focus-visible{outline:3px solid #2f8a4a;outline-offset:2px}footer :focus-visible,.hero :focus-visible{outline-color:#9fd6ae}
+.rv:focus-visible,.rv:focus-within{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -482,6 +485,7 @@ footer{background:var(--n);padding:56px 48px 28px}
   </ul>
   <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
 </nav>
+<main id="main">
 <div class="mobile-menu" id="mobileMenu">
   <a href="index.html#services">Services</a>
   <a href="index.html#industries">Industries</a>
@@ -630,7 +634,7 @@ footer{background:var(--n);padding:56px 48px 28px}
 
     <div class="cform rv" id="formWrap">
       <div id="formInner">
-        <div class="ferr" id="formErr"></div>
+        <div class="ferr" id="formErr" role="alert"></div>
 
         <div class="fsecl">Business Information</div>
         <div class="frow">
@@ -748,7 +752,7 @@ footer{background:var(--n);padding:56px 48px 28px}
               <p class="fhint" style="margin-top:0;margin-bottom:9px">We fill these in automatically from the cities you picked. Add or remove any that aren't right.</p>
               <div class="chips" id="countyChips"><span class="chip-empty">Pick some cities and counties will fill in here.</span></div>
               <div style="margin-top:11px">
-                <input id="vCountyAdd" type="text" class="fi" placeholder="Add a county by hand, then press Enter" autocomplete="off">
+                <input id="vCountyAdd" aria-label="Add a county by hand, then press Enter" type="text" class="fi" placeholder="Add a county by hand, then press Enter" autocomplete="off">
               </div>
             </div>
           </div>
@@ -858,7 +862,7 @@ footer{background:var(--n);padding:56px 48px 28px}
 
       <div class="fsuccess" id="formOk">
         <div class="fsi">✓</div>
-        <h3>Application Received</h3>
+        <h3 tabindex="-1">Application Received</h3>
         <p>Thanks for your interest in partnering with DRC. Our vendor management team will review your application and follow up within two business days.</p>
         <div class="fbg">
           <h3>While you wait, join our free group</h3>
@@ -871,6 +875,7 @@ footer{background:var(--n);padding:56px 48px 28px}
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="fg">
     <div class="fb">
@@ -1146,7 +1151,9 @@ function buildAutocomplete(inputId, listId, getPool, onPick){
   const input = $(inputId), list = $(listId);
   let idx = -1, items = [];
 
-  const close = () => { list.classList.remove('open'); idx = -1; };
+  const close = () => { list.classList.remove('open'); idx = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
+  input.setAttribute('role', 'combobox'); input.setAttribute('aria-autocomplete', 'list'); input.setAttribute('aria-expanded', 'false'); input.setAttribute('aria-controls', list.id);
+  list.setAttribute('role', 'listbox'); list.setAttribute('aria-label', 'Matching cities');
 
   // Size and place the dropdown against the live viewport. On a phone the
   // field often sits low enough that a fixed 260px panel runs off-screen, so
@@ -1184,7 +1191,7 @@ function buildAutocomplete(inputId, listId, getPool, onPick){
     }
     items.forEach((c, i) => {
       const d = document.createElement('div');
-      d.className = 'ac-item';
+      d.className = 'ac-item'; d.id = list.id + '_' + i; d.setAttribute('role', 'option'); d.setAttribute('aria-selected', 'false');
       d.innerHTML = '<span class="acn"></span><span class="acc"></span>';
       d.querySelector('.acn').textContent = c.n + ', ' + c.s;
       d.querySelector('.acc').textContent = c.cs.length ? countyLabel(c) + ' County' : '';
@@ -1197,6 +1204,7 @@ function buildAutocomplete(inputId, listId, getPool, onPick){
       list.appendChild(d);
     });
     list.classList.add('open');
+    input.setAttribute('aria-expanded', 'true');
     place();
   };
 
@@ -1220,8 +1228,8 @@ function buildAutocomplete(inputId, listId, getPool, onPick){
     else if(e.key === 'Enter'){ e.preventDefault(); pick(idx < 0 ? 0 : idx); return; }
     else if(e.key === 'Escape'){ close(); return; }
     else return;
-    nodes.forEach((n,i) => n.classList.toggle('sel', i === idx));
-    if(nodes[idx]) nodes[idx].scrollIntoView({block:'nearest'});
+    nodes.forEach((n,i) => { n.classList.toggle('sel', i === idx); n.setAttribute('aria-selected', String(i === idx)); });
+    if(nodes[idx]){ nodes[idx].scrollIntoView({block:'nearest'}); input.setAttribute('aria-activedescendant', nodes[idx].id); }
   });
 }
 
@@ -1271,9 +1279,9 @@ function addLicenseRow(){
   const wrap = document.createElement('div');
   wrap.className = 'lic-row';
   wrap.innerHTML =
-    '<input type="text" class="fi lic-name" placeholder="Trade and license number, e.g. HVAC TACLB #12345">' +
-    '<input type="text" class="fi lic-state" placeholder="State issued, e.g. TX">' +
-    '<button type="button" class="rm">Remove</button>';
+    '<input type="text" class="fi lic-name" aria-label="Trade and license number" placeholder="Trade and license number, e.g. HVAC TACLB #12345">' +
+    '<input type="text" class="fi lic-state" aria-label="State that issued the license" placeholder="State issued, e.g. TX">' +
+    '<button type="button" class="rm" aria-label="Remove this license">Remove</button>';
   wrap.querySelector('.rm').addEventListener('click', () => {
     wrap.remove();
     if(!$('licRows').children.length) addLicenseRow();
@@ -1317,10 +1325,13 @@ async function submitVendorForm(){
 
   if(missing.length){
     showErr('Please add your ' + missing.join(', ') + '.');
+    const gap = ['v1','v3','v5','v6'].find(i => !val(i)) || (!trades.length ? '' : !val('vState') ? 'vState' : 'vAreaText');
+    (gap ? $(gap) : document.querySelector('#tradeGrid input')).focus({preventScroll:true});
     return;
   }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('v5'))){
     showErr('That email address doesn’t look right. Please double-check it.');
+    $('v5').focus({preventScroll:true});
     return;
   }
   if(doesPropPres() && !counties.length){
@@ -1376,6 +1387,7 @@ async function submitVendorForm(){
     if(!res.ok || data.success !== true) throw new Error('Request failed');
     $('formInner').style.display = 'none';
     $('formOk').style.display = 'block';
+    $('formOk').querySelector('h3').focus({preventScroll:true});
     $('formWrap').scrollIntoView({behavior:'smooth', block:'center'});
   } catch(err) {
     showErr('Something went wrong sending your application. Please try again, or call us at (940) 240-8882.');

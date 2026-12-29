@@ -18,7 +18,7 @@
         service: form.dataset.service, message: v('q7') + '\n\nPage: ' + form.dataset.page }) });
       const j = await r.json();
       if (!r.ok || !j.success) throw new Error('not sent');
-      form.innerHTML = '<h3>Request received</h3><p>Thank you. We will be in touch within one business day.</p>';
+      form.innerHTML = '<h3>Request received</h3><p>Thank you. We will be in touch within one business day.</p>'; form.tabIndex = -1; form.focus();
       try { window.fbq && window.fbq('track', 'Lead', { content_name: 'Quote request: ' + form.dataset.page, value: 0, currency: 'USD' }); } catch {}
     } catch {
       msg.textContent = 'That did not send. Please try again, or call (940) 240-8882.';

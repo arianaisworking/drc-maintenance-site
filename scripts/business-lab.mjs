@@ -22,7 +22,7 @@ const SHOP = [
     blurb: 'People look you up before they call. If your site is old, slow or missing, they call the next guy, and you never hear about it.',
     inc: ['Your real photos of your real jobs, not a model in a clean hard hat', 'The words written for you, so you never stare at a blank page', 'Built for a phone first, with tap to call and a quote form', 'Your services and towns spelled out, so Google knows what you do and where', 'Your name on it, and it is yours once it is paid for'],
     note: 'You send the photos. We do the rest. The final price depends on what you want on it: more pages, a blog, monthly maintenance.' },
-  { want: 'Full build-out', tag: 'Done for you', name: 'The full build-out', from: true, price: '$5,000', per: 'for setup', btn: 'Request an onboarding call',
+  { want: 'Full build-out', tag: 'Done for you', name: 'The full build-out', price: 'Custom', per: 'pricing', btn: 'Request an onboarding call',
     blurb: 'You built the company. Now it runs you. We learn how you run jobs, build the whole system around it, and train your people to run it.',
     inc: ['Calls answered and customers texted back while you are on the job', 'Leads, jobs, follow-ups and reminders in one place', 'Helpers on a schedule, with your rules', 'Want us to run it too? We can assign an AI operator to your team for the day to day'],
     note: 'This is for owners who are done putting it off. It takes real money and real hours from you, and we show up the same way. Book the call when you are ready to move.' },

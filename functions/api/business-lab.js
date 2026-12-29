@@ -7,9 +7,10 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
 // What each choice on the page is told to expect next.
 const WANTS = {
-  'Group workshop': 'Your spot on the list is saved for our next live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
+  'Group workshop': 'You are on the list for our first live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
   'One-on-one coaching': 'You asked about one-on-one coaching. We will email you with the details and times to talk.',
   'One-off service': 'You asked us to take care of one project for you. We will email you with a few questions so we understand what you need.',
+  'Back office': 'You asked about having us run your back office. We will email you with times to talk.',
   'Full build-out': 'You asked for an onboarding call for a full build-out. We will email you with times to talk.',
 };
 // Where they came from. The page sends a short code; anything else counts as Website.

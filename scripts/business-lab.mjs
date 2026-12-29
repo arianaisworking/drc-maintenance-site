@@ -1,18 +1,19 @@
 // Builds the DRC Business Lab store (/business-lab) and its Library of Resources
 // (/business-lab/<chapter>). Run: node scripts/business-lab.mjs
-// Chapter text lives in business-lab-chapters.mjs. A price of null shows a yellow
-// "Price to be set" mark, and a {gap} shows a yellow note: clear every one before publishing.
+// Chapter text lives in business-lab-chapters.mjs. A price of null shows "Ask for a quote", and a
+// {gap} is left out of the page. Add --draft to see each one as a yellow note instead.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { CHAPTERS } from './business-lab-chapters.mjs';
 
+const DRAFT = process.argv.includes('--draft');
 const SITE = 'https://drcmaintenance.com';
 const GROUP = 'https://www.facebook.com/groups/1577916047013189/';
 const fb = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>';
 
 const SHOP = [
-  { want: 'Group workshop', tag: 'Live workshop', name: 'Never miss a lead again', price: '$49', per: 'a seat', btn: 'Save my seat', big: true,
+  { want: 'Group workshop', tag: 'Live workshop', name: 'Never miss a lead again', price: '$49', per: 'a seat', btn: 'Get on the list', big: true,
     blurb: 'You are on a roof. The phone rings. You miss it. In one hour, live, we fix what happens next, and you hang up with it working.',
-    inc: ['A missed-call text, ready on your phone', 'Three follow-ups for the quotes that go quiet', 'An AI helper that replies the way you talk', 'A private replay sent to your email'] },
+    inc: ['A missed-call text, ready on your phone', 'Three follow-ups for the quotes that go quiet', 'An AI helper that drafts replies the way you talk', 'A private replay sent to your email'] },
   { want: 'One-on-one coaching', tag: 'One-on-one', name: 'Build it with me', price: null, btn: 'Ask about coaching',
     blurb: 'Your business on the screen, not an example. You do the work, we sit next to you and show you how.',
     inc: ['Private calls about your jobs and your tools', 'A next step to finish after each one'] },
@@ -23,6 +24,15 @@ const SHOP = [
     blurb: 'We learn how you run jobs, build the whole system around it, and train your people to run it.',
     inc: ['Leads, jobs, follow-ups and reminders in one place', 'Helpers on a schedule, with your rules'],
     note: 'This one is a real investment of money and time. Book the call when you are ready to move.' },
+];
+
+// The 60-minute outline from the first-workshop document: minutes, length in minutes, what happens, what they keep.
+const HOUR = [
+  ['First 15 minutes', 15, ['Find the leak', 'Where jobs get away: missed calls, slow replies, quotes nobody follows up on.'], 'A count of the calls you missed last week'],
+  ['Next 10', 10, ['Fix the missed call', 'We write the text that goes out when you can\'t pick up.'], 'A missed-call text saved on your phone'],
+  ['Next 13', 13, ['Build your AI helper', 'Teach it your trade, your town and how you talk. Try it on a real message.'], 'A helper that drafts your replies'],
+  ['Next 14', 14, ['Chase the money', 'Write the follow-ups for day 1, day 3 and day 7, and put every open lead in one list.'], 'Three messages and a working lead list'],
+  ['Last 8', 8, ['Your next move', 'Questions, then what to take off your plate next.'], 'One clear next step'],
 ];
 
 // Product pictures. Drawn, so nothing shows a real customer or a real job.
@@ -69,14 +79,14 @@ const head = (path, title, desc, extra = '') => `<!DOCTYPE html>
 <body>
 <nav aria-label="Main"><div class="w">
   <a class="mark" href="/business-lab"><img src="/img/site/logo.webp" width="66" height="44" alt="DRC"><span>Business Lab</span></a>
-  <ul><li><a href="/business-lab#shop">Shop</a></li><li><a href="/business-lab#library">Library</a></li><li><a href="${GROUP}" target="_blank" rel="noopener">Community</a></li></ul>
+  <ul><li><a href="/business-lab#shop">Shop</a></li><li><a href="/business-lab#workshop">Workshop</a></li><li><a href="/business-lab#library">Library</a></li><li><a href="${GROUP}" target="_blank" rel="noopener">Community</a></li></ul>
 </div></nav>
 `;
 const foot = `<footer><div class="w"><div><b>DRC Business Lab</b><p>By Dedicated Resource Center LLC, the family-owned company behind <a href="/">DRC Maintenance</a>.</p></div>
 <div><p><a href="mailto:claudia@drcmaintenance.com">claudia@drcmaintenance.com</a><br><a href="tel:+19402408882">(940) 240-8882</a></p></div>
 <div><p><a href="${GROUP}" target="_blank" rel="noopener">Facebook community</a><br><a href="/privacy">Privacy policy</a><br><a href="/terms">Terms of service</a></p></div></div></footer>
 `;
-const price = p => p.price ? `<p class="price">${p.price} <small>${p.per}</small></p>` : '<p class="price"><mark>Price to be set</mark></p>';
+const price = p => p.price ? `<p class="price">${p.price} <small>${p.per}</small></p>` : DRAFT ? '<p class="price"><mark>Price to be set</mark></p>' : '<p class="price ask1">Ask for a quote</p>';
 
 const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contractors', 'Workshops, coaching, websites and full system builds for contractors, plus a free library on how we built our own company with AI.')
 + `<main>
@@ -95,8 +105,16 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <section id="shop"><div class="w"><div class="top"><h2>Pick your speed</h2><p>Learn it in a group. Learn it one-on-one. Or hand it to us.</p></div>
 <div class="shop">${SHOP.map(p => `<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
 
+<section class="run" id="workshop"><div class="w"><div class="top"><h2>How a workshop runs</h2><p>One hour, live online. You don't take notes. You build it on the call, on your own phone, with us.</p></div>
+<ol class="hour">${HOUR.map(([t, , d, get]) => `<li><span>${t}</span><h3>${d[0]}</h3><p>${d[1]}</p><p class="get"><b>You finish with</b>${get}</p></li>`).join('')}</ol>
+<p class="acts"><button class="btn" type="button" data-pick="Group workshop">Get on the list</button></p></div></section>
+
 <section class="lib" id="library"><div class="w"><div class="top"><h2>The Library of Resources</h2><p>How we built DRC with AI, chapter by chapter, starting from the chat box. It is free. Most people will read it and do nothing. Be the one who does something.</p></div>
 <ol class="shelf">${CHAPTERS.map((c, i) => `<li><a href="/business-lab/${c.slug}">${cover(c)}<span class="n">Chapter ${i + 1}</span><b>${c.title}</b><span class="bl">${c.blurb}</span></a></li>`).join('\n')}</ol></div></section>
+
+<section class="scale" id="scale"><div class="w"><div><h2>Then we help you scale</h2><p>The workshop fixes one leak. When you are ready to grow, you pick how much of it you want to carry.</p>
+<ol><li><b>Learn it</b>Take the workshop, use the library, and run it yourself.</li><li><b>Build it</b>We set up your whole system and train your people to run it.</li><li><b>Hand it over</b>We run your back office, and you run the jobs.</li></ol></div>
+<div class="office"><p class="tag">Back office for contractors</p><h3>You do the work. We do everything around it.</h3><ul><li>New leads answered and followed up</li><li>Estimates and visits on the calendar</li><li>Finished jobs invoiced, not forgotten</li><li>Reviews asked for and your Google listing kept fresh</li><li>Outreach to property managers and businesses near you</li></ul><p>Your company, your name, your customers.</p><button class="btn" type="button" data-pick="Back office">Ask about back office</button></div></div></section>
 
 <section class="letter"><div class="w"><img src="/img/site/hero.webp" width="1000" height="435" alt="DRC Maintenance truck parked in front of an apartment community">
 <div><h2>We're not coders. We're business owners.</h2>
@@ -106,14 +124,14 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <p class="sig">Ariana<small>President of Business Operations, DRC</small></p></div></div></section>
 
 <section class="ask"><div class="w"><h2>Before you buy</h2><div class="qa">
-<div><h3>Do I pay today?</h3><p>No. Save your seat, and we email you the date with a secure Square payment link. The seat is yours once you pay.</p></div>
+<div><h3>When is the workshop, and do I pay today?</h3><p>Nothing is due today. Get on the list, and when the first date is set we email it to you with a secure Square payment link. The seat is yours once you pay.</p></div>
 <div><h3>What if I can't make it live?</h3><p>Everyone who pays gets a private replay by email. Watch it when you're off the clock.</p></div>
 <div><h3>I'm bad with computers. Is this for me?</h3><p>If you can send a text, you can start. We talk in jobsite English.</p></div>
 <div><h3>Can I just do this myself?</h3><p>Yes, and we want you to. That is why the library is free. When you would rather have it done, we're here.</p></div></div></div></section>
 </main>
 <dialog id="order" aria-labelledby="oh"><form id="wf" novalidate><button class="x" type="button" aria-label="Close">&times;</button>
-<h2 id="oh">Save my seat</h2><p id="on"></p><div class="f">
-<div class="full"><label for="w8">I want</label><select id="w8">${SHOP.map(p => `<option value="${p.want}">${p.tag}: ${p.name}</option>`).join('')}</select></div>
+<h2 id="oh">Get on the list</h2><p id="on"></p><div class="f">
+<div class="full"><label for="w8">I want</label><select id="w8">${SHOP.map(p => `<option value="${p.want}">${p.tag}: ${p.name}</option>`).join('')}<option value="Back office">Back office: run it for me</option></select></div>
 <div><label for="w1">First name</label><input id="w1" autocomplete="given-name" maxlength="80" required></div>
 <div><label for="w4">Trade</label><input id="w4" maxlength="80" required></div>
 <div class="full"><label for="w2">Email</label><input id="w2" type="email" autocomplete="email" maxlength="160" required></div>
@@ -129,7 +147,7 @@ writeFileSync('business-lab.html', store);
 
 const block = b => typeof b === 'string' ? `<p>${b}</p>` : b.h ? `<h2>${b.h}</h2>` : b.q ? `<p class="q">${b.q}</p>`
   : b.list ? `<ul>${b.list.map(x => `<li>${x}</li>`).join('')}</ul>` : b.story ? `<div class="story"><b>How we did it</b><p>${b.story}</p></div>`
-  : b.gap ? `<p class="gap"><mark>${b.gap}</mark></p>`
+  : b.gap ? (DRAFT ? `<p class="gap"><mark>${b.gap}</mark></p>` : '')
   : `<dl>${b.terms.map(([w, pic, plain]) => `<div><dt>${w}</dt><dd><b>${pic}</b>${plain}</dd></div>`).join('')}</dl>`;
 mkdirSync('business-lab', { recursive: true });
 CHAPTERS.forEach((c, i) => {
@@ -144,4 +162,4 @@ ${next ? `<a class="next" href="/business-lab/${next.slug}">${cover(next)}<span>
 ` + foot + '</body>\n</html>\n');
 });
 const gaps = CHAPTERS.flatMap(c => c.body.filter(b => b.gap)).length, blanks = SHOP.filter(p => !p.price).length;
-console.log(`Built the store and ${CHAPTERS.length} chapters. Still to fill: ${blanks} prices, ${gaps} story gaps.`);
+console.log(`Built the store and ${CHAPTERS.length} chapters. ${DRAFT ? 'Shown in yellow' : 'Not shown'}: ${blanks} prices and ${gaps} story details still to fill.`);

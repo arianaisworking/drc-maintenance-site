@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Builds the DRC Business Lab store (/business-lab) and its Library of Resources
 // (/business-lab/<chapter>). Run: node scripts/business-lab.mjs
 // Chapter text lives in business-lab-chapters.mjs. A price of null shows "Ask for a quote", and a
@@ -5,6 +6,9 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { CHAPTERS } from './business-lab-chapters.mjs';
 import { CONSENT } from '../functions/lib/consent.js';
+import { createHash } from 'node:crypto';
+// Phones keep css and js for four hours, so a new version needs a new address.
+const ver = f => createHash('sha1').update(readFileSync(new URL('../' + f, import.meta.url))).digest('hex').slice(0, 8);
 
 const DRAFT = process.argv.includes('--draft');
 const SITE = 'https://drcmaintenance.com';
@@ -102,7 +106,8 @@ const head = (path, title, desc, extra = '') => `<!DOCTYPE html>
 <meta property="og:image" content="${SITE}/img/site/lab-share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/img/drc-logo.png">
-<link rel="stylesheet" href="/css/business-lab.css">
+<style>.skip{position:absolute;left:16px;top:0;z-index:99;padding:14px 22px;border-radius:0 0 12px 12px;background:#12402a;color:#fff;font:700 17px/1.4 system-ui,sans-serif;outline:3px solid #fff;outline-offset:-6px}.skip:not(:focus-visible){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}</style>
+<link rel="stylesheet" href="/css/business-lab.css?v=${ver('css/business-lab.css')}">
 <script type="module">import { initTracking } from '/tracking.js'; initTracking();</script>${extra}
 </head>
 <body>
@@ -179,7 +184,7 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <div hidden><label for="w6">Leave this empty</label><input id="w6" tabindex="-1" autocomplete="off"></div></div>
 <p class="agree"><span id="agree">${CONSENT}</span> <a href="/privacy">Privacy policy</a></p>
 <p id="msg" role="alert"></p><button class="btn" type="submit" aria-describedby="agree"><span>Send</span></button></form></dialog>
-` + foot + '<script src="/business-lab.js" defer></script>\n</body>\n</html>\n';
+` + foot + '<script src="/business-lab.js?v=' + ver('business-lab.js') + '" defer></script>\n</body>\n</html>\n';
 writeFileSync('business-lab.html', store);
 
 const block = b => typeof b === 'string' ? `<p>${b}</p>` : b.h ? `<h2>${b.h}</h2>` : b.q ? `<p class="q">${b.q}</p>`

@@ -8,6 +8,8 @@ const json = (b, status = 200) => new Response(JSON.stringify(b), { status, head
 // What each choice on the page is told to expect next.
 const WANTS = {
   'Group workshop': 'You are on the list for our first live workshop, <strong>Never miss a lead again</strong>. We will email you the date with a secure Square payment link. Your seat is saved once you pay, and nothing is due today.',
+  'Intermediate workshop': 'You are on the list for our <strong>Intermediate</strong> workshop. It runs once 10 seats fill. We will email you the date and the price when they are set, and nothing is due today.',
+  'Advanced workshop': 'You are on the list for our <strong>Advanced</strong> workshop. It runs once 5 seats fill. We will email you the date and the price when they are set, and nothing is due today.',
   'One-on-one coaching': 'You asked about one-on-one coaching. We will email you with the details and times to talk.',
   'One-off service': 'You asked us to take care of one project for you. We will email you with a few questions so we understand what you need.',
   'Ads': 'You asked about having us handle your ads. We will email you with times to talk.',
@@ -43,12 +45,12 @@ export async function onRequestPost({ request, env }) {
 
   // The office already has the request, so a failed confirmation must not fail the form.
   try {
-    await send(env, { to: email, reply_to: 'claudia@drcmaintenance.com', subject: 'We have your DRC Business Lab request',
+    await send(env, { to: email, reply_to: 'ariana@drcmaintenance.com', subject: 'We have your DRC Business Lab request',
       html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#0E2240;max-width:560px">
         <p>Hi ${esc(name)},</p>
         <p>Thank you for reaching out. ${WANTS[want]}</p>
         <p>While you wait, come join our <a href="https://www.facebook.com/groups/1577916047013189/">Facebook community</a> for free tips and weekly conversations, or start <a href="https://drcmaintenance.com/business-lab#library">the library</a>.</p>
-        <p>Warmly,<br>Claudia<br>DRC Business Lab, by Dedicated Resource Center</p>
+        <p>Warmly,<br>DRC Business Lab, by Dedicated Resource Center</p>
         <p style="font-size:13px;color:#5b6575">Don't want emails like this? Reply and tell us, and we will take you off the list.</p></div>` });
   } catch {}
   return json({ success: true });

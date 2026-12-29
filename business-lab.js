@@ -22,7 +22,7 @@
   const sync = () => {
     const b = document.querySelector(`[data-pick="${pick.value}"]`);
     $('oh').textContent = b.textContent;
-    $('on').textContent = pick.value === 'Group workshop' ? 'Nothing is due today. We email you the date with a payment link, and your seat is saved once you pay.' : 'Tell us where you are. We email you the next step.';
+    $('on').textContent = pick.value === 'Group workshop' ? 'Nothing is due today. We email you the date with a payment link, and your seat is saved once you pay.' : /workshop$/.test(pick.value) ? 'Nothing is due today. We email you the date and the price when they are set.' : 'Tell us where you are. We email you the next step.';
     ready.hidden = pick.value !== 'Full build-out';
   };
   pick.addEventListener('change', sync);
@@ -49,7 +49,7 @@
       form.querySelector('h2').focus();
       try { window.fbq && window.fbq('track', 'Lead', { content_name: 'DRC Business Lab' }); } catch {}
     } catch {
-      msg.textContent = 'That did not send. Please try again, or email claudia@drcmaintenance.com.';
+      msg.textContent = 'That did not send. Please try again, or call (940) 240-8882.';
       send.disabled = false; label('Send');
     }
   });

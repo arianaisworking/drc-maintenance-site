@@ -1,4 +1,4 @@
-// Free workshop sign-ups from /workshop. Emails the office each sign-up (that is
+// Free workshop sign-ups from /business-lab. Emails the office each sign-up (that is
 // the record of who signed up), then sends the contractor a confirmation.
 // Uses the same Resend env vars as the other forms.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,7 +18,7 @@ export async function onRequestPost({ request, env }) {
   const name = one('firstName', 80), email = v('email');
   if (!name || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return json({ error: 'Name and email needed' }, 400);
 
-  const rows = [['Name', name], ['Email', email], ['Business', one('company', 120)], ['Trade', one('trade', 80)], ['Hardest part', v('question', 1000)]]
+  const rows = [['Name', name], ['Email', email], ['Phone', one('phone', 40)], ['Business', one('company', 120)], ['Trade', one('trade', 80)], ['Hardest part', v('question', 1000)]]
     .filter(([, x]) => x).map(([k, x]) => `<p><strong>${k}:</strong> ${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
   try {
     const r = await send(env, { to: env.TO_EMAIL, reply_to: email, subject: `DRC Business Lab sign-up: ${name}`, html: `<h2>Free workshop sign-up</h2>${rows}` });

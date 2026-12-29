@@ -51,3 +51,18 @@ export async function sendLeadToDashboard(env, lead, est, extraNotes = []) {
     return { ok: r.ok && !out.error && !(out.result && out.result.isError), wo };
   } catch (e) { return { ok: false, error: String(e) }; }
 }
+
+// DRC Business Lab sign-ups go on their own list in the dashboard (/business-lab there),
+// never into drc_jobs: DRC Phone texts every Home Services lead as a homeowner.
+export async function sendLabLeadToDashboard(env, lead) {
+  if (!env.DRC_DASH_MCP_URL) return false;
+  try {
+    const r = await fetch(env.DRC_DASH_MCP_URL, {
+      method: 'POST', signal: AbortSignal.timeout(6000),
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'lab_lead_save', arguments: lead } }),
+    });
+    const out = await r.json();
+    return !!(r.ok && out.result && !out.result.isError);
+  } catch { return false; }
+}

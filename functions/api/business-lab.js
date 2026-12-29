@@ -1,5 +1,7 @@
-// Requests from /business-lab. Emails the office each one (that is
-// the only record of it), then sends the contractor a confirmation. No payment is taken here.
+import { sendLabLeadToDashboard } from '../lib/dashboard.js';
+
+// Requests from /business-lab. Puts each one on the Business Lab lead list in DRC Dash, emails
+// the office, then sends the contractor a confirmation. No payment is taken here.
 // Uses the same Resend env vars as the other forms.
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
@@ -10,6 +12,8 @@ const WANTS = {
   'One-off service': 'You asked us to take care of one project for you. We will email you with a few questions so we understand what you need.',
   'Full build-out': 'You asked for an onboarding call for a full build-out. We will email you with times to talk.',
 };
+// Where they came from. The page sends a short code; anything else counts as Website.
+const FROM = { group: 'Facebook group', facebook: 'Facebook', reel: 'Reel', google: 'Google', email: 'Email' };
 const send = (env, body) => fetch('https://api.resend.com/emails', {
   method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
   body: JSON.stringify({ from: env.FROM_EMAIL, ...body }),
@@ -26,14 +30,16 @@ export async function onRequestPost({ request, env }) {
   if (!name || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return json({ error: 'Name and email needed' }, 400);
 
   const want = WANTS[v('want')] ? v('want') : 'Group workshop';
-  const rows = [['Wants', want], ['Name', name], ['Email', email], ['Phone', one('phone', 40)], ['Business', one('company', 120)], ['Trade', one('trade', 80)], ['Needs help with', v('question', 1000)]]
+  const source = Object.hasOwn(FROM, v('from', 20)) ? FROM[v('from', 20)] : 'Website';
+  const listed = await sendLabLeadToDashboard(env, { name, email, phone: one('phone', 40), business: one('company', 120), trade: one('trade', 80), headache: v('question', 1000), wants: want, source });
+  const rows = [['Wants', want], ['Came from', source], ['Lead list', listed ? 'Added to Business Lab leads in Dash' : 'NOT added. Please add this person by hand in Dash, Business Lab leads'], ['Name', name], ['Email', email], ['Phone', one('phone', 40)], ['Business', one('company', 120)], ['Trade', one('trade', 80)], ['Needs help with', v('question', 1000)]]
     .filter(([, x]) => x).map(([k, x]) => `<p><strong>${k}:</strong> ${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
   try {
     const r = await send(env, { to: env.TO_EMAIL, reply_to: email, subject: `DRC Business Lab: ${want}, ${name}`, html: `<h2>DRC Business Lab request</h2>${rows}` });
     if (!r.ok) return json({ error: 'Could not send' }, 502);
   } catch { return json({ error: 'Could not send' }, 502); }
 
-  // The request is already recorded, so a failed confirmation must not fail the form.
+  // The office already has the request, so a failed confirmation must not fail the form.
   try {
     await send(env, { to: email, reply_to: 'claudia@drcmaintenance.com', subject: 'We have your DRC Business Lab request',
       html: `<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#0E2240;max-width:560px">

@@ -7,6 +7,13 @@
   const form = document.getElementById('wf'), msg = document.getElementById('msg'), btn = form.querySelector('button');
   const v = id => document.getElementById(id).value.trim();
   const pick = document.getElementById('w8'), ready = document.getElementById('ready');
+  // Which link brought them: ?from=group on the group's pinned post, ?from=reel on reels.
+  const from = (() => {
+    const q = new URLSearchParams(location.search).get('from');
+    if (q) return q.toLowerCase();
+    let h = ''; try { h = new URL(document.referrer).hostname; } catch {}
+    return /(^|\.)facebook\.com$/.test(h) ? 'facebook' : /(^|\.)google\./.test(h) ? 'google' : '';
+  })();
   const sync = () => { ready.hidden = pick.value !== 'Full build-out'; };
   pick.addEventListener('change', sync); sync();
   document.addEventListener('click', async e => {
@@ -25,7 +32,7 @@
     btn.disabled = true; btn.textContent = 'Sending'; msg.textContent = '';
     try {
       const r = await fetch('/api/business-lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        firstName: v('w1'), email: v('w2'), company: v('w3'), want: pick.value, trade: v('w4'), phone: v('w7'), question: v('w5'), hp: v('w6') }) });
+        firstName: v('w1'), email: v('w2'), company: v('w3'), want: pick.value, trade: v('w4'), phone: v('w7'), question: v('w5'), hp: v('w6'), from }) });
       const j = await r.json();
       if (!r.ok || !j.success) throw new Error('not sent');
       form.innerHTML = '<h3 tabindex="-1">We have your request</h3><p>Check your email for the next step. While you wait, join our free Facebook group for contractors.</p><p><a class="btn" href="https://www.facebook.com/groups/1577916047013189/" target="_blank" rel="noopener">Join the Facebook group</a></p>';

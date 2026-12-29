@@ -54,8 +54,9 @@ export async function sendLeadToDashboard(env, lead, est, extraNotes = []) {
 
 // DRC Business Lab sign-ups go on their own list in the dashboard (/business-lab there),
 // never into drc_jobs: DRC Phone texts every Home Services lead as a homeowner.
+// Returns '' when saved, or a short reason for the office email.
 export async function sendLabLeadToDashboard(env, lead) {
-  if (!env.DRC_DASH_MCP_URL) return false;
+  if (!env.DRC_DASH_MCP_URL) return 'dashboard address not set';
   // The lead list is on the maintenance side, so drop a Home Services ending (/hs) if the address has one.
   const url = env.DRC_DASH_MCP_URL.trim().replace(/\/+$/, '').replace(/\/hs$/, '');
   try {
@@ -64,9 +65,8 @@ export async function sendLabLeadToDashboard(env, lead) {
       headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
       body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'lab_lead_save', arguments: lead } }),
     });
-    const out = await r.json();
-    const ok = !!(r.ok && out.result && !out.result.isError);
-    if (!ok) console.log('Business Lab lead not saved', r.status, out.error?.message || out.result?.content?.[0]?.text || '');
-    return ok;
-  } catch (e) { console.log('Business Lab lead not saved', String(e?.name)); return false; }
+    const out = await r.json().catch(() => ({}));
+    if (r.ok && out.result && !out.result.isError) return '';
+    return `${r.status} ${out.error?.message || out.result?.content?.[0]?.text || 'no answer from Dash'}`.slice(0, 200);
+  } catch (e) { return e?.name === 'TimeoutError' ? 'Dash took too long' : 'could not reach Dash'; }
 }

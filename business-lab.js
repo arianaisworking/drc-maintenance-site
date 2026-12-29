@@ -41,7 +41,7 @@
     send.disabled = true; label('Sending'); msg.textContent = '';
     try {
       const r = await fetch('/api/business-lab', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        firstName: v('w1'), email: v('w2'), company: v('w3'), want: pick.value, trade: v('w4'), phone: v('w7'), question: v('w5'), hp: v('w6'), from }) });
+        firstName: v('w1'), email: v('w2'), company: v('w3'), want: pick.value, trade: v('w4'), phone: v('w7'), question: v('w5'), hp: v('w6'), consent: $('agree').textContent, from }) });
       const j = await r.json();
       if (!r.ok || !j.success) throw new Error('not sent');
       form.className = 'done';

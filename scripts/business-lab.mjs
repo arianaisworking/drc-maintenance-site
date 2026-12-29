@@ -4,6 +4,7 @@
 // {gap} is left out of the page. Add --draft to see each one as a yellow note instead.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { CHAPTERS } from './business-lab-chapters.mjs';
+import { CONSENT } from '../functions/lib/consent.js';
 
 const DRAFT = process.argv.includes('--draft');
 const SITE = 'https://drcmaintenance.com';
@@ -175,8 +176,8 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 <div class="full"><label for="w5">Biggest headache right now (optional)</label><textarea id="w5" maxlength="1000"></textarea></div>
 <div class="full" id="ready" hidden><label class="chk"><input type="checkbox" id="w9"> I understand this is an investment and I am ready to move forward.</label></div>
 <div hidden><label for="w6">Leave this empty</label><input id="w6" tabindex="-1" autocomplete="off"></div></div>
-<p id="msg" role="status"></p><button class="btn" type="submit"><span>Send</span></button>
-<p class="fine">By sending this you agree to get emails from DRC Business Lab about your request and future workshops. You can ask us to stop at any time. See our <a href="/privacy">privacy policy</a>.</p></form></dialog>
+<p class="agree"><span id="agree">${CONSENT}</span> <a href="/privacy">Privacy policy</a></p>
+<p id="msg" role="status"></p><button class="btn" type="submit" aria-describedby="agree"><span>Send</span></button></form></dialog>
 ` + foot + '<script src="/business-lab.js" defer></script>\n</body>\n</html>\n';
 writeFileSync('business-lab.html', store);
 

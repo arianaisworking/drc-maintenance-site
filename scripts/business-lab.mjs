@@ -12,7 +12,7 @@ const fb = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><
 
 const SHOP = [
   { want: 'Group workshop', tag: 'Live workshop', name: 'Never miss a lead again', price: '$149', per: 'a seat', btn: 'Get on the list', big: true,
-    blurb: 'You are on a roof and a new customer calls. With our system, Daisy takes the call, Claudia texts them back, and the visit gets booked. In one hour, live, you build the first piece of that for your own business.',
+    blurb: 'You are on a roof and a new customer calls. Daisy, our AI receptionist, takes the call. Claudia, our AI assistant, texts them back, and the visit gets booked. In one hour, live, you build the first piece of that for your own business.',
     inc: ['An AI helper that writes back the way you talk', 'Three follow-ups for the quotes that go quiet', 'One list with every open lead in it', 'A private replay sent to your email'] },
   { want: 'One-on-one coaching', tag: 'One-on-one', name: 'Build it with me', price: 'Custom', per: 'pricing', btn: 'Ask about coaching',
     blurb: 'You watched the videos. You downloaded the app. It is still not set up. This time it is your business on the screen, and us right there with you while you build it.',
@@ -54,7 +54,7 @@ const pic = (f, w, h, alt, pos = '') => `<div class="art"><img src="/img/site/${
 // Our own phone system at work, playing by itself on a loop (business-lab.js). Finished as written here, so it
 // also reads right with reduced motion on or no script. The customer and address are made up.
 const say = (who, t) => `<p class="m ${who}"><span>${t}</span><i class="dots"><b></b><b></b><b></b></i></p>`;
-const PHONE = `<div class="art chat"><img src="/img/site/team.webp" width="900" height="600" alt=""><div class="phone" id="phone" role="img" aria-label="DRC's phone system at work. Daisy took a call for you: Sam at 412 Oak Street has a fence down and wants it looked at this week. Claudia texts Sam: So sorry about your fence! Of course we can come look. Does tomorrow at 9:00 AM work? Sam says yes, and the visit is booked for tomorrow at 9 AM."><div aria-hidden="true">
+const PHONE = `<div class="art chat"><img src="/img/site/team.webp" width="900" height="600" alt=""><div class="phone" id="phone" role="img" aria-label="DRC's AI phone system at work. Daisy took a call for you: Sam at 412 Oak Street has a fence down and wants it looked at this week. Claudia texts Sam: So sorry about your fence! Of course we can come look. Does tomorrow at 9:00 AM work? Sam says yes, and the visit is booked for tomorrow at 9 AM."><div aria-hidden="true">
 <p class="st"><b>2:14</b><svg viewBox="0 0 62 14" width="62" height="14"><path fill="currentColor" d="M0 9h3v5H0zm5-3h3v8H5zm5-3h3v11h-3zm5-3h3v14h-3z"/><rect x="33" y="1" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="35.5" y="3.5" width="16" height="7" rx="1.5" fill="currentColor"/><path fill="currentColor" d="M59.5 5h2v4h-2z"/></svg></p>
 <div class="log"><p class="m took"><span><b>Daisy took a call for you</b>Sam, new customer. Fence is down. 412 Oak Street. Wants it looked at this week.</span></p>
 <p class="m now"><span>Claudia is texting Sam</span></p>

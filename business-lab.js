@@ -57,7 +57,7 @@
   // The phone: plays the conversation while it is on screen, holds on the finished chat, then starts over.
   const phone = $('phone'), hold = $('hold');
   if (phone && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const ms = [...phone.querySelectorAll('.m')], read = [900, 1900, 3800, 2200, 3200, 5200];
+    const ms = [...phone.querySelectorAll('.m')], read = [4200, 900, 4200, 2200, 3400, 5200];
     let seen = false, held = false, on = false;
     // Waits only count while the phone is on screen and not paused.
     const wait = async t => { while (t > 0) { await new Promise(r => setTimeout(r, 100)); if (seen && !held) t -= 100; } };

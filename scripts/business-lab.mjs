@@ -12,25 +12,26 @@ const fb = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><
 
 const SHOP = [
   { want: 'Group workshop', tag: 'Live workshop', name: 'Never miss a lead again', price: '$149', per: 'a seat', btn: 'Get on the list', big: true,
-    blurb: 'You are on a roof. The phone rings. You miss it. In one hour, live, we fix what happens next, and you hang up with it working.',
-    inc: ['A missed-call text, ready on your phone', 'Three follow-ups for the quotes that go quiet', 'An AI helper that drafts replies the way you talk', 'A private replay sent to your email'] },
+    blurb: 'You are on a roof and a new customer calls. With our system, Daisy takes the call, Claudia texts them back, and the visit gets booked. In one hour, live, you build the first piece of that for your own business.',
+    inc: ['An AI helper that writes back the way you talk', 'Three follow-ups for the quotes that go quiet', 'One list with every open lead in it', 'A private replay sent to your email'] },
   { want: 'One-on-one coaching', tag: 'One-on-one', name: 'Build it with me', price: 'Custom', per: 'pricing', btn: 'Ask about coaching',
-    blurb: 'Your business on the screen, not an example. You do the work, we sit next to you and show you how.',
-    inc: ['Private calls about your jobs and your tools', 'A next step to finish after each one'] },
+    blurb: 'You watched the videos. You downloaded the app. It is still not set up. This time it is your business on the screen, and us right there with you while you build it.',
+    inc: ['The leak that costs you the most, found and fixed first', 'Your own AI helper, taught your trade, your towns and how you talk', 'Every lead, quote and follow-up in one list you will really use', 'Something finished each time, and one clear next step', 'You know how to run it when we are done, so you don\'t need us to touch it'],
+    note: 'No time? That is the reason to do it. We build on your real work, so the call gets work done.' },
   { want: 'One-off service', tag: 'One-time project', name: 'Get a better website', from: true, price: '$500', btn: 'Start my project',
-    blurb: 'Need one thing done? We build it, hand it over, and you get back to work.',
-    inc: ['Your real photos, services and towns', 'Built to turn a visitor into a call'],
-    note: 'The final price depends on what you want on it: more pages, a blog, monthly maintenance.' },
+    blurb: 'People look you up before they call. If your site is old, slow or missing, they call the next guy, and you never hear about it.',
+    inc: ['Your real photos of your real jobs, not a model in a clean hard hat', 'The words written for you, so you never stare at a blank page', 'Built for a phone first, with tap to call and a quote form', 'Your services and towns spelled out, so Google knows what you do and where', 'Your name on it, and it is yours to keep'],
+    note: 'You send the photos. We do the rest. The final price depends on what you want on it: more pages, a blog, monthly maintenance.' },
   { want: 'Full build-out', tag: 'Done for you', name: 'The full build-out', from: true, price: '$5,000', per: 'for setup', btn: 'Request an onboarding call',
-    blurb: 'We learn how you run jobs, build the whole system around it, and train your people to run it.',
-    inc: ['Leads, jobs, follow-ups and reminders in one place', 'Helpers on a schedule, with your rules', 'Want us to run it too? We can assign an AI operator to your team for the day to day'],
+    blurb: 'You built the company. Now it runs you. We learn how you run jobs, build the whole system around it, and train your people to run it.',
+    inc: ['Calls answered and customers texted back while you are on the job', 'Leads, jobs, follow-ups and reminders in one place', 'Helpers on a schedule, with your rules', 'Want us to run it too? We can assign an AI operator to your team for the day to day'],
     note: 'This is for owners who are done putting it off. It takes real money and real hours from you, and we show up the same way. Book the call when you are ready to move.' },
 ];
 
 // The 60-minute outline from the first-workshop document: minutes, length in minutes, what happens, what they keep.
 const HOUR = [
-  ['First 15 minutes', 15, ['Find the leak', 'Where jobs get away: missed calls, slow replies, quotes nobody follows up on.'], 'A count of the calls you missed last week'],
-  ['Next 10', 10, ['Fix the missed call', 'We write the text that goes out when you can\'t pick up.'], 'A missed-call text saved on your phone'],
+  ['First 15 minutes', 15, ['Find the leak', 'Where jobs get away: slow replies, scattered notes, quotes nobody follows up on.'], 'A list of the leads that slipped last month'],
+  ['Next 10', 10, ['Answer every lead', 'We write the first text a new customer gets from you, so nobody sits there waiting.'], 'Your first reply, saved on your phone'],
   ['Next 13', 13, ['Build your AI helper', 'Teach it your trade, your town and how you talk. Try it on a real message.'], 'A helper that drafts your replies'],
   ['Next 14', 14, ['Chase the money', 'Write the follow-ups for day 1, day 3 and day 7, and put every open lead in one list.'], 'Three messages and a working lead list'],
   ['Last 8', 8, ['Your next move', 'Questions, then what to take off your plate next.'], 'One clear next step'],
@@ -50,17 +51,16 @@ const ADS = [
 
 // Product pictures: photos, plus our own website in a browser frame. No customer or job of theirs is shown.
 const pic = (f, w, h, alt, pos = '') => `<div class="art"><img src="/img/site/${f}.webp" width="${w}" height="${h}" alt="${alt}"${pos ? ` style="object-position:${pos}"` : ''}></div>`;
-// A text conversation that plays by itself and loops (business-lab.js). Finished as written here, so it
-// also reads right with reduced motion on or no script. The company, customer and address are made up.
+// Our own phone system at work, playing by itself on a loop (business-lab.js). Finished as written here, so it
+// also reads right with reduced motion on or no script. The customer and address are made up.
 const say = (who, t) => `<p class="m ${who}"><span>${t}</span><i class="dots"><b></b><b></b><b></b></i></p>`;
-const PHONE = `<div class="art chat"><img src="/img/site/team.webp" width="900" height="600" alt=""><div class="phone" id="phone" role="img" aria-label="A text conversation. A call is missed. The customer writes: Fence is down. Can you come look? The AI assistant answers right away, asks for the address, and books a visit for tomorrow at 9 AM."><div aria-hidden="true">
+const PHONE = `<div class="art chat"><img src="/img/site/team.webp" width="900" height="600" alt=""><div class="phone" id="phone" role="img" aria-label="DRC's phone system at work. Daisy took a call for you: Sam at 412 Oak Street has a fence down and wants it looked at this week. Claudia texts Sam: So sorry about your fence! Of course we can come look. Does tomorrow at 9:00 AM work? Sam says yes, and the visit is booked for tomorrow at 9 AM."><div aria-hidden="true">
 <p class="st"><b>2:14</b><svg viewBox="0 0 62 14" width="62" height="14"><path fill="currentColor" d="M0 9h3v5H0zm5-3h3v8H5zm5-3h3v11h-3zm5-3h3v14h-3z"/><rect x="33" y="1" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="35.5" y="3.5" width="16" height="7" rx="1.5" fill="currentColor"/><path fill="currentColor" d="M59.5 5h2v4h-2z"/></svg></p>
-<p class="who"><i>S</i><b>Sam</b></p>
-<div class="log"><p class="m miss"><span>Missed call, 2:13 PM</span></p>
-${say('in', 'Fence is down. Can you come look?')}
-${say('out', 'Of course we can! So sorry about your fence. What is the address?')}
-${say('in', '412 Oak Street.')}
-${say('out', 'Got it. We can be there tomorrow at 9:00 AM. We will text you on the way.')}
+<div class="log"><p class="m took"><span><b>Daisy took a call for you</b>Sam, new customer. Fence is down. 412 Oak Street. Wants it looked at this week.</span></p>
+<p class="m now"><span>Claudia is texting Sam</span></p>
+${say('out', 'Hi Sam, so sorry about your fence! Of course we can come look. Does tomorrow at 9:00 AM work? Claudia, DRC')}
+${say('in', 'Yes please! The dogs are stuck inside.')}
+${say('out', 'You are all set, Sam. We will text you on the way. Claudia, DRC')}
 <p class="m done"><span><b>Visit booked</b>Tomorrow, 9:00 AM</span></p></div></div></div>
 <button class="hold" id="hold" type="button" aria-label="Pause the conversation" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>`;
 const ART = {
@@ -69,6 +69,10 @@ const ART = {
   'One-off service': `<div class="art web"><div class="win"><div class="bar"><i></i><i></i><i></i><span>drcmaintenance.com</span></div><img src="/img/site/lab-website.webp" width="1200" height="760" alt="The DRC Maintenance website, which we built ourselves"></div></div>`,
   'Full build-out': pic('lab-crew', 896, 672, 'A crew on ladders and a work van outside a house'),
 };
+
+// Between the workshop and the other three: what staying the same costs.
+const COST = `<div class="cost"><h3>Doing nothing has a price too.</h3><ul><li>The quote you never followed up on.</li><li>The Sunday you spent on invoices.</li><li>The customer who called the next guy.</li></ul><p>You are already paying for it. Put that money into fixing it.</p></div>
+`;
 
 const G = '#12402a', K = '#16211b', B = '#edf1ea', O = '#f0a56b';
 // Chapter covers are set in type: every line is stretched to the same width, like a job-site sign.
@@ -129,7 +133,7 @@ const store = head('/business-lab', 'DRC Business Lab: AI and Systems for Contra
 </div></header>
 
 <section id="shop"><div class="w"><div class="top"><h2>Pick your speed</h2><p>Learn it in a group. Learn it one-on-one. Or hand it to us.</p></div>
-<div class="shop">${SHOP.map(p => `<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
+<div class="shop">${SHOP.map(p => `${p.want === 'One-on-one coaching' ? COST : ''}<article class="item${p.big ? ' big' : ''}">${ART[p.want]}<div class="info"><p class="tag">${p.tag}</p><h3>${p.name}</h3><p>${p.blurb}</p><ul>${p.inc.map(i => `<li>${i}</li>`).join('')}</ul>${p.note ? `<p class="note">${p.note}</p>` : ''}<div class="buy">${price(p)}<button class="btn" type="button" data-pick="${p.want}" data-name="${p.name}">${p.btn}</button></div></div></article>`).join('\n')}</div></div></section>
 
 <section class="run" id="workshop"><div class="w"><div class="top"><h2>How a workshop runs</h2><p>One hour, live online. You don't take notes. You build it on the call, on your own phone, with us.</p></div>
 <ol class="hour">${HOUR.map(([t, , d, get]) => `<li><span>${t}</span><h3>${d[0]}</h3><p>${d[1]}</p><p class="get"><b>You finish with</b>${get}</p></li>`).join('')}</ol>

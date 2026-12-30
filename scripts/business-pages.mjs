@@ -5,7 +5,8 @@
 // Rules for the copy (Ariana):
 //   no fence work, no HVAC, plumbing, electrical or roof insurance advertising,
 //   no "GC license", no client or vendor names, no reviews or numbers we cannot show,
-//   no em dashes. Only list a city once DRC has had a work order there, and only
+//   no em dashes. Only list a city once DRC has had a work order there, or an onboarded, insured crew
+//   there (reading of Ariana's Dec 30 2026 ask), and say plainly when an area is new. Only
 //   describe a job as done when DRC Dash shows the repair itself was paid for, not just a visit fee.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -94,6 +95,20 @@ const SERVICES = [
     faq: [['What happens to what we remove?', 'We haul it off and dispose of it. If anything needs to be kept, tell us before the job starts.'],
       ['Can you make the home rent-ready after?', 'Yes. We can price the trash-out and the make-ready together.'],
       ['Do you document the job?', 'Yes. You get before and after photos of the rooms, garage and yard we work on.']] },
+  // Only areas where Dash shows an onboarded, insured crew that cleans (checked Dec 30 2026).
+  { slug: 'move-out-cleaning', nav: 'Move-out cleaning', type: 'Move-out and make-ready cleaning service', blurb: 'Vacant rental cleans between residents.',
+    areas: ['dallas-fort-worth', 'denver-colorado-springs', 'kansas-city', 'nashville-tn'],
+    title: 'Move-Out Cleaning for Property Managers & Realtors | DRC',
+    desc: 'Move-out and make-ready cleaning for rentals and listings in Dallas-Fort Worth, Denver, Colorado Springs, Kansas City and Nashville. Photos of every room.',
+    h1: 'Move-out cleaning for rentals and listings',
+    intro: 'DRC Maintenance cleans vacant homes for property managers, realtors and rental owners. Send the address and the date you need it ready, and you get photos of the finished rooms.',
+    h2: 'What a move-out clean can include',
+    inc: [['Kitchen', 'inside cabinets, drawers and appliances'], ['Bathrooms', 'tubs, showers, toilets and vanities'], ['Floors', 'vacuumed, swept and mopped, with carpet cleaning priced separately'], ['Rooms and closets', 'baseboards, sills, blinds, fans and shelves'], ['New-build and after-repair cleans', 'dust and debris from the work'], ['Haul-off first', 'if belongings were left behind, we can clear the home before we clean']],
+    who: 'Property managers between residents, realtors getting a listing ready for photos, builders with finished homes, and rental owners.', shots: ['kitchen', 'ckitchen', 'room'],
+    faq: [['Can you clean several homes?', 'Yes. Send the addresses and move-in dates and we give you a schedule we can keep.'],
+      ['Does the home need to be empty?', 'For a move-out clean, yes. If items were left behind, tell us and we can price the haul-off with the clean.'],
+      ['Can you fix things too?', 'Yes. We can price paint, drywall and small repairs with the clean, so the home is ready in one job.'],
+      ['Do you send photos?', 'Yes. You get photos of the finished rooms.']] },
 ];
 
 const AREAS = [
@@ -103,7 +118,7 @@ const AREAS = [
     desc: 'DRC Maintenance serves property managers, HOAs and realtors across Dallas-Fort Worth with make-ready turns, repairs, trash-outs, paint and cleaning. Call (940) 240-8882.',
     intro: 'Dallas-Fort Worth is home for DRC Maintenance. We turn vacant rentals, handle work orders and prepare homes for sale on both sides of the metroplex, from Rockwall and Princeton to Fort Worth and Burleson.',
     note: 'Our recent DFW work includes a kitchen, tub and paint turn in Fort Worth, a full trash-out and clean in Arlington, a French door frame in Rockwall, ceiling paint in Fort Worth and a garage door in Celina.',
-    shots: ['ceiling', 'room', 'garage'], also: ['make-ready-turns', 'property-maintenance', 'hoa-maintenance', 'realtor-repairs', 'trash-outs-property-preservation'],
+    shots: ['ceiling', 'room', 'garage'], also: ['make-ready-turns', 'property-maintenance', 'hoa-maintenance', 'realtor-repairs', 'trash-outs-property-preservation', 'move-out-cleaning'],
     faq: [['Do you cover both Dallas and Fort Worth?', 'Yes. We work in Dallas, Tarrant, Collin, Denton and Rockwall counties, plus nearby cities. Send the address and we confirm.'], ['Can you handle several vacant homes at once?', 'Tell us the addresses and move-in dates and we will give you a schedule we can keep.']] },
   { slug: 'san-antonio', name: 'San Antonio', short: 'San Antonio, Texas', region: 'Texas', cities: ['San Antonio', 'Live Oak', 'Converse'],
     title: 'Property Maintenance & Make-Readies in San Antonio | DRC',
@@ -124,22 +139,30 @@ const AREAS = [
     desc: "Rental property maintenance on both sides of the Kansas City metro: garage doors, gutters, siding, concrete, windows, drywall, paint and turns. Overland Park to Lee's Summit.",
     intro: "DRC Maintenance works on both sides of the state line, from Overland Park, Olathe and Shawnee to Kansas City, Lee's Summit and Independence.",
     note: 'Recent Kansas City area work includes gutters and a garage door opener in Overland Park, and a yard repair in Shawnee.',
-    shots: ['shower', 'ceiling', 'garage'], also: ['property-maintenance', 'make-ready-turns'],
+    shots: ['shower', 'ceiling', 'garage'], also: ['property-maintenance', 'make-ready-turns', 'move-out-cleaning'],
     faq: [['Do you work in both Kansas and Missouri?', 'Yes. We take work orders on both sides of the metro.'], ['Do you handle exterior repairs?', 'Yes. We have done gutter, garage door and yard repairs here, and we can price siding and small concrete work.']] },
   { slug: 'denver-colorado-springs', name: 'Denver and Colorado Springs', short: 'Front Range, Colorado', region: 'Colorado', cities: ['Aurora', 'Lafayette', 'Laporte', 'Castle Rock', 'Colorado Springs', 'Peyton'],
     title: 'Rental Turns & Maintenance in Denver & Colorado Springs | DRC',
     desc: 'Make-ready turns and property maintenance along the Colorado Front Range, including Aurora, Lafayette, Castle Rock and Colorado Springs. Itemized scopes and photos.',
     intro: 'DRC Maintenance turns rental homes along the Front Range, with completed turns in Colorado Springs and Peyton and work orders around Denver.',
     note: 'Recent Colorado work includes full rental turns in Colorado Springs and Peyton, appliance repair in Aurora, and sprinkler winterization in Lafayette and Laporte.',
-    shots: ['tub', 'kitchen', 'ceiling'], also: ['make-ready-turns', 'property-maintenance'],
+    shots: ['tub', 'kitchen', 'ceiling'], also: ['make-ready-turns', 'property-maintenance', 'move-out-cleaning'],
     faq: [['Do you handle full turns in Colorado?', 'Yes. We have completed turns in Colorado Springs and Peyton.'], ['Do you do sprinkler winterization?', 'Yes, for rental homes in the fall. Schedule early, before the first freeze.']] },
   { slug: 'nashville-tn', name: 'Nashville', short: 'Nashville, Tennessee', region: 'Tennessee', cities: ['Nashville', 'Antioch', 'Clarksville', 'Murfreesboro', 'Franklin', 'Goodlettsville'],
     title: 'Property Maintenance & Make-Readies in Nashville, TN | DRC',
     desc: 'Make-ready turns, new-construction cleaning and property maintenance for rental homes across the Nashville area, including Antioch, Murfreesboro and Clarksville.',
     intro: 'DRC Maintenance serves the whole Nashville area, from Antioch, Franklin and Murfreesboro up through Goodlettsville and Clarksville. We get rental homes ready for the next resident and handle repairs in between.',
     note: 'Recent Nashville area work includes a maintenance work order in Antioch and five new homes in Clarksville taken from construction dust to move-in ready.',
-    shots: ['ckitchen', 'cliving', 'ceiling'], also: ['make-ready-turns', 'property-maintenance'],
+    shots: ['ckitchen', 'cliving', 'ceiling'], also: ['make-ready-turns', 'property-maintenance', 'move-out-cleaning'],
     faq: [['Do you cover all of the Nashville area?', 'Yes. We work in Nashville and the towns around it, out to Murfreesboro and Clarksville. Send the address and we confirm.'], ['What is in a new-build clean?', 'Kitchens, cabinets, showers, vanities, floors, carpet, blinds, sills and closets, with photos of the finished rooms.'], ['Can you clean several homes in a row?', 'Yes. Send the addresses and move-in dates and we schedule them together.']] },
+  // New area Ariana asked for Dec 30 2026: insured crews are onboarded, but no DRC work order here yet, so the copy claims no past work.
+  { slug: 'memphis-tn', name: 'Memphis', short: 'Memphis, Tennessee', region: 'Tennessee', cities: ['Memphis', 'Germantown', 'Collierville', 'Cordova', 'Southaven, MS', 'Olive Branch, MS', 'Horn Lake, MS', 'West Memphis, AR'],
+    title: 'Property Maintenance & Make-Readies in Memphis, TN | DRC',
+    desc: 'Make-ready turns, repairs, paint, flooring and cleanouts for rental homes in Memphis, Germantown, Collierville, Southaven and Olive Branch. Call (940) 240-8882.',
+    intro: 'DRC Maintenance is now taking work in the Memphis area, from Germantown and Collierville to Southaven, Olive Branch and West Memphis. We help property managers, realtors and rental owners get homes ready and keep them maintained.',
+    note: 'Memphis is a new area for us, and we have local crews ready for turns, paint, drywall, flooring, cleanouts and general repairs. The photos below are from our jobs in other cities.',
+    shots: ['ceiling', 'kitchen', 'shower'], also: ['make-ready-turns', 'property-maintenance', 'trash-outs-property-preservation'],
+    faq: [['Do you cover the Mississippi and Arkansas side?', 'Yes. We take work in DeSoto County, Mississippi and in West Memphis, Arkansas. Send the address and we confirm.'], ['Can we start with one home?', 'Yes. Send one address or one work order and see how we do.']] },
 ];
 
 const ORG = {
@@ -226,9 +249,9 @@ const urls = ['/'];
 
 for (const s of SERVICES) {
   const path = '/' + s.slug; urls.push(path);
-  const areaLinks = AREAS.map(a => `<li><a href="/areas/${a.slug}">${a.name}</a><span>${a.cities.slice(0, 5).join(', ')}</span></li>`).join('');
+  const areaLinks = AREAS.filter(a => !s.areas || s.areas.includes(a.slug)).map(a => `<li><a href="/areas/${a.slug}">${a.name}</a><span>${a.cities.slice(0, 5).join(', ')}</span></li>`).join('');
   out(s.slug + '.html', page({ path, title: s.title, desc: s.desc, crumbs: [['Home', '/'], [s.nav, path]],
-    graph: [{ '@type': 'Service', name: s.nav, serviceType: s.type, description: s.desc, url: SITE + path, provider: { '@id': SITE + '/#business' }, areaServed: ORG.areaServed }],
+    graph: [{ '@type': 'Service', name: s.nav, serviceType: s.type, description: s.desc, url: SITE + path, provider: { '@id': SITE + '/#business' }, areaServed: s.areas ? AREAS.filter(a => s.areas.includes(a.slug)).map(a => ({ '@type': 'Place', name: `${a.name}, ${a.region}` })) : ORG.areaServed }],
     body: hero(s.h1, s.intro, s.shots[0]) +
       `<section><div class="wrap two"><div><h2>${esc(s.h2)}</h2><ul class="list">${s.inc.map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join('')}</ul></div><div><h2>Who we work with</h2><p class="lede">${esc(s.who)}</p><p>You deal with one DRC contact for the whole job. If something changes on site, you hear about it before any extra work is done.</p></div></div></section>` +
       steps.replace('<section>', '<section class="tint">') + work(s.shots, 'Our work') +
@@ -244,7 +267,7 @@ for (const a of AREAS) {
 }
 {
   const path = '/service-areas'; urls.push(path);
-  out('service-areas.html', page({ path, title: 'Service Areas: Texas, Kansas City, Colorado & Tennessee | DRC', desc: 'Where DRC Maintenance works: Dallas-Fort Worth, San Antonio, Austin, Kansas City, Denver, Colorado Springs and Nashville. See the cities in each area.',
+  out('service-areas.html', page({ path, title: 'Service Areas: Texas, Kansas City, Colorado & Tennessee | DRC', desc: 'Where DRC Maintenance works: Dallas-Fort Worth, San Antonio, Austin, Kansas City, Denver, Colorado Springs, Nashville and Memphis. See the cities in each area.',
     crumbs: [['Home', '/'], ['Service areas', path]], graph: [],
     body: hero('Where DRC Maintenance works', 'We are based in the Dallas-Fort Worth area and work in Texas, Kansas City, Colorado and Tennessee. Pick your area, or send the address and we will confirm.', 'kitchen') +
       `<section><div class="wrap"><h2>Areas and cities</h2><ul class="list">${AREAS.map(a => `<li><a href="/areas/${a.slug}"><b>${a.name}</b></a>: ${a.cities.join(', ')}</li>`).join('')}</ul></div></section>` + form('Service areas', 'Property maintenance') }));
